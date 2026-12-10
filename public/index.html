@@ -9,53 +9,52 @@
   --bg: #0a0b10; --panel: rgba(20, 25, 35, 0.85); --text: #e0e0e0; --text-muted: #8892a0;
   --accent: #e5c05a; --border: #334155; --wood: #4a3b32; --wood-dark: #2e241e;
   --card-bg: #e8d5b5; --card-text: #1a1512; --red: #e74c3c; --blue: #3498db; --btn-bg: #1e293b;
-  --neon-pink: #ff00cc; --neon-blue: #333399;
 }
 body.light-theme {
   --bg: #f0f0f0; --panel: rgba(255, 255, 255, 0.9); --text: #222; --text-muted: #666;
   --border: #ccc; --wood: #d4a373; --wood-dark: #b07d4b; --btn-bg: #e2e8f0;
 }
 * { box-sizing: border-box; }
-body { 
-  margin: 0; height: 100vh; color: var(--text); font-family: 'Inter', sans-serif; overflow: hidden; display: flex; flex-direction: column; 
-  background: linear-gradient(rgba(10, 11, 16, 0.8), rgba(10, 11, 16, 0.95)), url('https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat fixed;
-}
-[hidden] { display: none !important; }
-h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; margin: 0; }
-input { background: rgba(0,0,0,0.4); border: 1px solid var(--border); color: var(--text); padding: 12px; border-radius: 6px; font-family: inherit; font-size: 15px; width: 100%; }
-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 10px rgba(229, 192, 90, 0.3); }
-.btn { background: var(--btn-bg); border: 1px solid var(--border); color: var(--text); padding: 12px 20px; border-radius: 6px; cursor: pointer; font-weight: 600; transition: 0.2s; font-family: inherit; font-size: 15px; text-align: center; display: inline-block;}
-.btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); box-shadow: 0 0 10px rgba(229, 192, 90, 0.2); }
-.btn.primary { background: var(--accent); color: #111; border: none; font-weight: 700; }
-.btn.primary:hover:not(:disabled) { background: #f0d090; color: #000; }
-.btn:disabled { opacity: 0.5; cursor: not-allowed; }
-.btn.danger { background: var(--red); color: white; border: none; }
+body { margin: 0; height: 100vh; color: var(--text); font-family: 'Inter', sans-serif; overflow: hidden; display: flex; flex-direction: column; }
 
-/* Главное меню */
-#mainMenu { display: flex; flex-direction: column; align-items: center; height: 100vh; padding-top: 5vh; overflow-y: auto; }
-.mm-header { text-align: center; margin-bottom: 30px; }
-.mm-brand { font-family: 'Cinzel', serif; color: var(--accent); font-size: 20px; letter-spacing: 8px; margin-bottom: 30px; text-shadow: 0 0 10px rgba(229, 192, 90, 0.5); }
-.mm-game-list { width: 100%; max-width: 800px; display: flex; flex-direction: column; gap: 20px; padding: 0 20px; }
+/* ===== ГЛАВНЫЙ ЭКРАН (ВЕРТИКАЛЬНЫЙ, КАК MEME POLICE) ===== */
+#mainMenu { 
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  height: 100vh; 
+  background: linear-gradient(rgba(10, 11, 16, 0.6), rgba(10, 11, 16, 0.9)), url('https://image.tmdb.org/t/p/original/9p1Y0f1y0w4u4o4w4o4w4o4w4o4.jpg') center/cover no-repeat;
+  /* Примечание: это примерная ссылка на кадр из фильма. Если она не загрузится, замени на свою. */
+}
+.mm-header { text-align: center; margin-bottom: 40px; }
+.mm-brand { font-family: 'Cinzel', serif; color: var(--accent); font-size: 22px; letter-spacing: 8px; text-shadow: 0 0 15px rgba(229, 192, 90, 0.6); }
+.mm-game-list { width: 100%; max-width: 650px; display: flex; flex-direction: column; gap: 20px; padding: 0 20px; }
 .mm-game-item { 
-  background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 25px; 
-  display: flex; align-items: center; gap: 20px; backdrop-filter: blur(10px); transition: 0.2s; position: relative;
+  background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 30px; 
+  display: flex; align-items: center; gap: 25px; backdrop-filter: blur(15px); 
+  box-shadow: 0 20px 50px rgba(0,0,0,0.8); transition: 0.3s;
 }
-.mm-game-item:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
-.mm-game-icon { width: 120px; height: 60px; background: #000; border: 2px solid #fff; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', serif; font-size: 28px; color: #fff; letter-spacing: 2px; flex-shrink: 0;}
-.mm-game-info h2 { color: var(--accent); font-size: 28px; margin-bottom: 5px; }
-.mm-game-info p { margin: 0; color: var(--text-muted); font-size: 14px; }
-.mm-actions { margin-top: 20px; display: flex; gap: 10px; flex-direction: column; width: 100%; }
+.mm-game-item:hover { border-color: var(--accent); transform: translateY(-2px); }
+.mm-game-icon { 
+  width: 130px; height: 65px; background: #000; border: 2px solid #fff; border-radius: 8px; 
+  display: flex; align-items: center; justify-content: center; 
+  font-family: 'Cormorant Garamond', serif; font-size: 30px; color: #fff; letter-spacing: 2px; flex-shrink: 0;
+}
+.mm-game-info h2 { color: var(--accent); font-size: 32px; margin-bottom: 5px; }
+.mm-game-info p { margin: 0; color: var(--text-muted); font-size: 15px; }
+.mm-actions { margin-top: 20px; display: flex; gap: 12px; flex-direction: column; }
+.mm-actions input { background: rgba(0,0,0,0.5); border: 1px solid var(--border); color: var(--text); padding: 12px; border-radius: 6px; font-size: 15px; width: 100%; }
+.mm-actions input:focus { outline: none; border-color: var(--accent); }
+.mm-actions .row { display: flex; gap: 10px; }
 
-/* Модалки */
-.modal { position: fixed; inset: 0; background: rgba(0,0,0,0.85); display: flex; align-items: center; justify-content: center; z-index: 100; backdrop-filter: blur(5px); padding: 20px; }
-.modal-content { background: #151a22; padding: 30px; border-radius: 12px; width: 100%; max-width: 500px; border: 1px solid var(--border); display: flex; flex-direction: column; gap: 15px; max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 50px rgba(0,0,0,0.8); }
-.modal-content h3 { color: var(--accent); text-align: center; font-size: 26px; }
-.setting-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 15px;}
-.setting-row:last-child { border-bottom: none; }
-.setting-row select { background: #0a0b10; color: var(--text); border: 1px solid var(--border); padding: 8px; border-radius: 4px; outline: none; }
-
-/* Игра */
-#gameScreen { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+/* ===== ИГРОВОЙ ЭКРАН (РАЗМЫТЫЙ НУАРНЫЙ ФОН) ===== */
+#gameScreen { 
+  display: flex; flex-direction: column; height: 100vh; overflow: hidden; 
+  background: linear-gradient(rgba(10, 11, 16, 0.7), rgba(10, 11, 16, 0.9)), url('https://image.tmdb.org/t/p/original/9p1Y0f1y0w4u4o4w4o4w4o4w4o4.jpg') center/cover no-repeat;
+  /* Размытие применяется к псевдоэлементу, чтобы не размывать интерфейс */
+}
+#gameScreen::before {
+  content: ''; position: absolute; inset: 0; 
+  background: inherit; filter: blur(8px); z-index: -1;
+}
 .top-bar { height: 60px; background: rgba(15, 20, 28, 0.9); border-bottom: 1px solid var(--border); display: flex; align-items: center; padding: 0 20px; gap: 10px; flex-shrink: 0; backdrop-filter: blur(10px); }
 .player-badge { display: flex; align-items: center; gap: 8px; background: rgba(0,0,0,0.5); padding: 6px 12px; border-radius: 20px; border: 1px solid var(--border); font-size: 14px; }
 .player-badge.turn { border-color: var(--accent); color: var(--accent); font-weight: bold; box-shadow: 0 0 10px rgba(229,192,90,0.3);}
@@ -103,12 +102,10 @@ input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 10px r
 .my-card img { width: 100%; border-radius: 4px; filter: sepia(0.8) contrast(1.2); }
 .my-card .name { font-size: 20px; font-weight: bold; color: var(--card-text); margin-top: 5px; font-family: 'Cormorant Garamond', serif; }
 
-/* Трофеи */
 .my-trophies { margin-top: 15px; display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; }
 .my-trophies .trophy-icon { width: 35px; height: 45px; background: var(--card-bg); border: 1px solid var(--wood-dark); border-radius: 3px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
 .my-trophies .trophy-icon img { width: 100%; height: 100%; object-fit: cover; filter: sepia(0.8); }
 
-/* Код комнаты в левом верхнем углу */
 .room-code-badge { position: absolute; top: 15px; left: 335px; background: rgba(0,0,0,0.7); border: 1px solid var(--border); padding: 5px 10px; border-radius: 4px; font-size: 13px; color: var(--text-muted); z-index: 30; backdrop-filter: blur(5px);}
 .room-code-badge b { color: var(--accent); letter-spacing: 2px; font-size: 16px;}
 
@@ -116,18 +113,27 @@ input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 10px r
 .settings-btn:hover { transform: rotate(90deg); border-color: var(--accent); color: var(--accent); }
 
 /* Лобби */
-#lobbyWaitScreen { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; padding: 20px; }
+#lobbyWaitScreen { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; padding: 20px; background: linear-gradient(rgba(10, 11, 16, 0.8), rgba(10, 11, 16, 0.95)), url('https://image.tmdb.org/t/p/original/9p1Y0f1y0w4u4o4w4o4w4o4w4o4.jpg') center/cover no-repeat; }
 .lobby-box { background: var(--panel); border: 1px solid var(--border); padding: 40px; border-radius: 12px; text-align: center; max-width: 500px; width: 100%; backdrop-filter: blur(15px); box-shadow: 0 20px 50px rgba(0,0,0,0.8); }
 .copy-box { background: rgba(0,0,0,0.5); border: 1px dashed var(--border); padding: 15px; border-radius: 6px; display: flex; align-items: center; justify-content: center; margin: 20px 0; }
 .copy-box input { border: none; background: transparent; color: var(--accent); font-weight: bold; font-size: 28px; text-align: center; letter-spacing: 8px; width: 100%;}
 .lobby-players { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 20px 0; }
 .player-chip { background: var(--card-bg); color: var(--card-text); padding: 8px 16px; border-radius: 20px; font-weight: 600; font-size: 15px; border: 1px solid var(--wood-dark); display: flex; align-items: center; gap: 10px;}
 
-/* Правила */
-.rules-content h4 { color: var(--accent); margin-top: 15px; margin-bottom: 5px; font-size: 18px; }
-.rules-content p { font-size: 14px; line-height: 1.5; color: var(--text-muted); margin: 0 0 10px 0; }
-.rules-content ul { padding-left: 20px; font-size: 14px; color: var(--text-muted); line-height: 1.5; margin-bottom: 10px;}
-.rules-content li { margin-bottom: 5px; }
+/* Модалки и кнопки */
+.btn { background: var(--btn-bg); border: 1px solid var(--border); color: var(--text); padding: 12px 20px; border-radius: 6px; cursor: pointer; font-weight: 600; transition: 0.2s; font-family: inherit; font-size: 15px; text-align: center; display: inline-block;}
+.btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); box-shadow: 0 0 10px rgba(229, 192, 90, 0.2); }
+.btn.primary { background: var(--accent); color: #111; border: none; font-weight: 700; }
+.btn.primary:hover:not(:disabled) { background: #f0d090; color: #000; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn.danger { background: var(--red); color: white; border: none; }
+
+.modal { position: fixed; inset: 0; background: rgba(0,0,0,0.85); display: flex; align-items: center; justify-content: center; z-index: 100; backdrop-filter: blur(5px); padding: 20px; }
+.modal-content { background: #151a22; padding: 30px; border-radius: 12px; width: 100%; max-width: 500px; border: 1px solid var(--border); display: flex; flex-direction: column; gap: 15px; max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 50px rgba(0,0,0,0.8); }
+.modal-content h3 { color: var(--accent); text-align: center; font-size: 26px; }
+.setting-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 15px;}
+.setting-row:last-child { border-bottom: none; }
+.setting-row select { background: #0a0b10; color: var(--text); border: 1px solid var(--border); padding: 8px; border-radius: 4px; outline: none; }
 </style>
 </head>
 <body>
@@ -136,13 +142,13 @@ input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 10px r
 <audio id="sfxShift" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3" preload="auto"></audio>
 <audio id="sfxCatch" src="https://assets.mixkit.co/active_storage/sfx/2620/2620-preview.mp3" preload="auto"></audio>
 
+<!-- ГЛАВНЫЙ ЭКРАН -->
 <div id="mainMenu">
   <div class="mm-header">
     <div class="mm-brand">AKOLE GAMES</div>
   </div>
   
   <div class="mm-game-list">
-    <!-- Плашка игры -->
     <div class="mm-game-item">
       <div class="mm-game-icon">НУАР</div>
       <div class="mm-game-info">
@@ -150,7 +156,7 @@ input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 10px r
         <p>Настольная игра на дедукцию и память. 3–9 игроков.</p>
         <div class="mm-actions">
           <input type="text" id="inputName" placeholder="Ваше имя" maxlength="16">
-          <div style="display:flex; gap:10px;">
+          <div class="row">
             <button class="btn primary" onclick="createRoom()" style="flex:1;">Создать игру</button>
             <input type="text" id="inputCode" placeholder="КОД" maxlength="4" style="width: 100px; text-align:center;">
             <button class="btn" onclick="joinRoom()">Войти</button>
@@ -165,6 +171,7 @@ input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 10px r
   </div>
 </div>
 
+<!-- ЭКРАН ОЖИДАНИЯ -->
 <div id="lobbyWaitScreen" hidden>
   <div class="lobby-box">
     <h2 style="color:var(--accent); font-size: 28px;">Зал ожидания</h2>
@@ -178,6 +185,7 @@ input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 10px r
   </div>
 </div>
 
+<!-- ИГРОВОЙ ЭКРАН -->
 <div id="gameScreen" hidden>
   <div class="top-bar">
     <div id="topPlayers" style="display:flex; gap:10px;"></div>
@@ -217,22 +225,18 @@ input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 10px r
 <div class="modal" id="modalSettings" hidden>
   <div class="modal-content">
     <h3>Настройки</h3>
-    
     <div class="setting-row">
       <span>Звуки игры</span>
       <input type="range" id="sfxVol" min="0" max="1" step="0.1" value="0.5" oninput="updateVol()" style="width: 100px;">
     </div>
-
     <div class="setting-row">
       <span>Светлая тема</span>
       <input type="checkbox" id="toggleTheme" onchange="document.body.classList.toggle('light-theme')">
     </div>
-    
     <div class="setting-row">
       <span>Сменить ник</span>
       <button class="btn" style="padding:4px 8px; font-size:12px;" onclick="changeNick()">Изменить</button>
     </div>
-    
     <div class="setting-row" id="hostModeRow">
       <span>Режим игры</span>
       <select id="selectMode" onchange="changeMode(this.value)">
@@ -241,17 +245,14 @@ input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 10px r
         <option value="killer">Убийца против Сыщика</option>
       </select>
     </div>
-
     <div class="setting-row" id="hostPrivacyRow">
       <span>Закрытая комната</span>
       <input type="checkbox" id="togglePrivate" onchange="togglePrivate(this.checked)">
     </div>
-    
     <div class="setting-row" id="hostRestartRow">
       <span>Рестарт игры</span>
       <button class="btn" style="padding:4px 8px; font-size:12px; background:var(--red); border:none; color:white;" onclick="if(confirm('Начать заново?')) sendAction({type:'startGame'})">Сбросить</button>
     </div>
-    
     <button class="btn danger" style="margin-top:15px;" onclick="leaveRoom()">Выйти в меню</button>
     <button class="btn primary" style="margin-top:5px;" onclick="document.getElementById('modalSettings').hidden = true">Закрыть</button>
   </div>
@@ -307,7 +308,6 @@ socket.on('errorMsg', msg => {
     window.location.href = window.location.pathname;
   } else { 
     alert(msg); 
-    // При ошибке ничего не блокируем, просто перерисовываем
     render();
   }
 });
@@ -446,7 +446,6 @@ function render() {
     $('myName').textContent = myCh.name;
   }
 
-  // Трофеи
   $('myTrophies').innerHTML = me.trophies.map(tIdx => {
     const ch = CHARACTERS[tIdx];
     return `<div class="trophy-icon"><img src="${ch.img}" title="${ch.name}"></div>`;
