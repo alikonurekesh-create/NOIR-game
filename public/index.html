@@ -10,31 +10,23 @@
   --accent: #e5c05a; --border: #334155; --wood: #4a3b32; --wood-dark: #2e241e;
   --card-bg: #e8d5b5; --card-text: #1a1512; --red: #e74c3c; --blue: #3498db; --btn-bg: #1e293b;
 }
-body.light-theme {
-  --bg: #f0f0f0; --panel: rgba(255, 255, 255, 0.95); --text: #222; --text-muted: #666;
-  --border: #ccc; --wood: #d4a373; --wood-dark: #b07d4b; --btn-bg: #e2e8f0;
-}
 * { box-sizing: border-box; }
 body { 
   margin: 0; height: 100vh; color: var(--text); font-family: 'Inter', sans-serif; overflow: hidden; display: flex; flex-direction: column; 
-  background: #0f1115; /* Fallback color */
+  background: #0f1115;
 }
+[hidden] { display: none !important; }
+h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; margin: 0; }
 
 /* ===== ГЛАВНЫЙ ЭКРАН ===== */
 #mainMenu { 
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   height: 100vh; 
-  background: radial-gradient(circle at center, #1a1e24 0%, #050608 100%);
-  position: relative;
+  background: linear-gradient(rgba(10, 11, 16, 0.7), rgba(10, 11, 16, 0.95)), url('https://images.unsplash.com/photo-1478720568477-152d9b164e26?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;
 }
-#mainMenu::before {
-  content: ''; position: absolute; inset: 0; opacity: 0.15;
-  background: repeating-linear-gradient(45deg, #000 0, #000 2px, #111 2px, #111 4px);
-  pointer-events: none;
-}
-.mm-header { text-align: center; margin-bottom: 40px; z-index: 1;}
+.mm-header { text-align: center; margin-bottom: 40px; }
 .mm-brand { font-family: 'Cinzel', serif; color: var(--accent); font-size: 22px; letter-spacing: 8px; text-shadow: 0 0 15px rgba(229, 192, 90, 0.6); }
-.mm-game-list { width: 100%; max-width: 650px; display: flex; flex-direction: column; gap: 20px; padding: 0 20px; z-index: 1;}
+.mm-game-list { width: 100%; max-width: 650px; display: flex; flex-direction: column; gap: 20px; padding: 0 20px; }
 .mm-game-item { 
   background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 30px; 
   display: flex; align-items: center; gap: 25px; backdrop-filter: blur(15px); 
@@ -56,15 +48,19 @@ body {
 /* ===== ИГРОВОЙ ЭКРАН ===== */
 #gameScreen { 
   display: flex; flex-direction: column; height: 100vh; overflow: hidden; position: relative;
-  background: radial-gradient(circle at center, #1a1e24 0%, #050608 100%);
 }
-.top-bar { height: 60px; background: rgba(15, 20, 28, 0.9); border-bottom: 1px solid var(--border); display: flex; align-items: center; padding: 0 20px; gap: 10px; flex-shrink: 0; backdrop-filter: blur(10px); }
+#gameScreen::before {
+  content: ''; position: absolute; inset: 0; 
+  background: linear-gradient(rgba(10, 11, 16, 0.8), rgba(10, 11, 16, 0.95)), url('https://images.unsplash.com/photo-1478720568477-152d9b164e26?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;
+  filter: blur(8px); z-index: -1; transform: scale(1.05);
+}
+.top-bar { height: 60px; background: rgba(15, 20, 28, 0.9); border-bottom: 1px solid var(--border); display: flex; align-items: center; padding: 0 20px; gap: 10px; flex-shrink: 0; backdrop-filter: blur(10px); position: relative; z-index: 2;}
 .player-badge { display: flex; align-items: center; gap: 8px; background: rgba(0,0,0,0.5); padding: 6px 12px; border-radius: 20px; border: 1px solid var(--border); font-size: 14px; }
 .player-badge.turn { border-color: var(--accent); color: var(--accent); font-weight: bold; box-shadow: 0 0 10px rgba(229,192,90,0.3);}
 .player-badge.me { background: #1e293b; }
 .kick-btn { background: var(--red); color: white; border: none; border-radius: 50%; width: 20px; height: 20px; font-size: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; margin-left: 5px; }
 
-.main-area { display: flex; flex: 1; overflow: hidden; }
+.main-area { display: flex; flex: 1; overflow: hidden; position: relative; z-index: 2;}
 .sidebar-left { width: 320px; background: rgba(15, 20, 28, 0.85); border-right: 1px solid var(--border); display: flex; flex-direction: column; flex-shrink: 0; backdrop-filter: blur(10px); }
 .sidebar-header { padding: 15px; border-bottom: 1px solid var(--border); font-weight: 700; font-family: 'Cormorant Garamond', serif; font-size: 22px; color: var(--accent); text-align: center; }
 .log-list { flex: 1; overflow-y: auto; padding: 15px; display: flex; flex-direction: column; gap: 10px; }
@@ -116,7 +112,7 @@ body {
 .settings-btn:hover { transform: rotate(90deg); border-color: var(--accent); color: var(--accent); }
 
 /* Лобби */
-#lobbyWaitScreen { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; padding: 20px; background: radial-gradient(circle at center, #1a1e24 0%, #050608 100%); }
+#lobbyWaitScreen { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; padding: 20px; background: linear-gradient(rgba(10, 11, 16, 0.8), rgba(10, 11, 16, 0.95)), url('https://images.unsplash.com/photo-1478720568477-152d9b164e26?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat; }
 .lobby-box { background: var(--panel); border: 1px solid var(--border); padding: 40px; border-radius: 12px; text-align: center; max-width: 500px; width: 100%; backdrop-filter: blur(15px); box-shadow: 0 20px 50px rgba(0,0,0,0.8); }
 .copy-box { background: rgba(0,0,0,0.5); border: 1px dashed var(--border); padding: 15px; border-radius: 6px; display: flex; align-items: center; justify-content: center; margin: 20px 0; }
 .copy-box input { border: none; background: transparent; color: var(--accent); font-weight: bold; font-size: 28px; text-align: center; letter-spacing: 8px; width: 100%;}
@@ -167,7 +163,7 @@ body {
       </div>
     </div>
     
-    <div style="text-align: center; margin-top: 20px; z-index:1;">
+    <div style="text-align: center; margin-top: 20px;">
       <a href="https://hobbygames.ru/download/rules/Noir_Rules.pdf" target="_blank" style="color: var(--accent); text-decoration: underline; font-size: 14px;">📖 Открыть полные правила (PDF)</a>
     </div>
   </div>
@@ -229,10 +225,6 @@ body {
       <input type="range" id="sfxVol" min="0" max="1" step="0.1" value="0.5" oninput="updateVol()" style="width: 100px;">
     </div>
     <div class="setting-row">
-      <span>Светлая тема</span>
-      <input type="checkbox" id="toggleTheme" onchange="document.body.classList.toggle('light-theme')">
-    </div>
-    <div class="setting-row">
       <span>Сменить ник</span>
       <button class="btn" style="padding:4px 8px; font-size:12px;" onclick="changeNick()">Изменить</button>
     </div>
@@ -281,7 +273,7 @@ const isAdjacent = (a, b, n) => {
 let myId = localStorage.getItem('noar_pid') || 'p'+Math.random().toString(36).slice(2);
 localStorage.setItem('noar_pid', myId);
 let myName = localStorage.getItem('noar_name') || '';
-let state = null, mode = null, isAutoJoining = false;
+let state = null, mode = null;
 let boardDOM = {}, currentBoardSize = 0;
 let replayInProgress = false;
 
@@ -291,7 +283,6 @@ function updateVol() {
 }
 function playSfx(id) { try { $(id).currentTime = 0; $(id).play(); } catch(e) {} }
 
-// 100% выход из любого состояния
 function forceLeave() {
   localStorage.removeItem('noar_room');
   state = null;
@@ -299,11 +290,10 @@ function forceLeave() {
   $('lobbyWaitScreen').hidden = true;
   $('gameScreen').hidden = true;
   $('mainMenu').hidden = false;
-  window.location.href = window.location.pathname;
+  window.location.href = window.location.pathname; // Reload page without URL params
 }
 
 socket.on('state', s => {
-  isAutoJoining = false;
   state = s;
   localStorage.setItem('noar_room', s.code);
   
@@ -314,12 +304,8 @@ socket.on('state', s => {
 });
 
 socket.on('errorMsg', msg => {
-  if (isAutoJoining) {
-    forceLeave();
-  } else { 
-    alert(msg); 
-    render();
-  }
+  alert(msg); 
+  if (!state) forceLeave(); // If we have no state and get an error, just go back to menu
 });
 
 function createRoom() {
@@ -403,7 +389,7 @@ function replayLog(entry) {
 }
 
 function render() {
-  // Если нет стейта, всегда главное меню, а все окна закрыты
+  // Страховка: если стейта нет, всегда главное меню
   if(!state) {
     $('lobbyWaitScreen').hidden = true;
     $('gameScreen').hidden = true;
@@ -437,7 +423,6 @@ function render() {
     <div class="player-badge ${p.id===state.turnId?'turn':''} ${p.id===state.myId?'me':''}">
       <span>${p.name}</span>
       <div>${p.trophies.map(t=>'🏆').join('')}</div>
-      ${(me.isHost && p.id !== me.id && state.phase === 'lobby') ? `<button class="kick-btn" onclick="kickPlayer('${p.id}')">✕</button>` : ''}
     </div>
   `).join('');
 
@@ -583,13 +568,10 @@ function createArrow(glyph, axis, index, dir, isMyTurn) {
 window.addEventListener('load', () => {
   if(myName) $('inputName').value = myName;
   const roomCode = new URLSearchParams(window.location.search).get('room');
-  const savedRoom = localStorage.getItem('noar_room');
   
-  if (savedRoom && myName) {
-    isAutoJoining = true; $('inputCode').value = savedRoom;
-    socket.emit('joinRoom', { code: savedRoom, name: myName, playerId: myId });
-  } else if (roomCode && myName) {
-    isAutoJoining = true; $('inputCode').value = roomCode.toUpperCase();
+  // Заходим автоматически ТОЛЬКО если код есть в ссылке
+  if (roomCode && myName) {
+    $('inputCode').value = roomCode.toUpperCase();
     socket.emit('joinRoom', { code: roomCode.toUpperCase(), name: myName, playerId: myId });
   }
 });
