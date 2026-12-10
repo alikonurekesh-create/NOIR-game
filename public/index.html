@@ -39,7 +39,7 @@ input:focus { outline: none; border-color: var(--accent); }
 .mm-join-row { display: flex; gap: 10px; align-items: center; }
 .mm-join-row input { flex: 1; text-transform: uppercase; text-align: center; letter-spacing: 4px; font-weight: bold; }
 .mm-rules { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 20px; font-size: 14px; line-height: 1.5; color: var(--text-muted); }
-.mm-rules a { color: var(--accent); text-decoration: underline; cursor: pointer; }
+.mm-rules button { color: var(--accent); text-decoration: underline; background: none; border: none; cursor: pointer; font-size: inherit; padding: 0; }
 
 /* Игра */
 #gameScreen { display: flex; flex-direction: column; height: 100vh; background: #0a0b0e; overflow: hidden; }
@@ -106,11 +106,17 @@ input:focus { outline: none; border-color: var(--accent); }
 .copy-box input { border: none; background: transparent; color: var(--accent); font-weight: bold; font-size: 28px; text-align: center; letter-spacing: 8px; width: 100%;}
 .lobby-players { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 20px 0; }
 .player-chip { background: var(--card-bg); color: var(--card-text); padding: 8px 16px; border-radius: 20px; font-weight: 600; font-size: 15px; border: 1px solid var(--wood-dark); }
+
+/* Стили для коротких правил */
+.rules-content h4 { color: var(--accent); margin-top: 15px; margin-bottom: 5px; font-size: 18px; }
+.rules-content p { font-size: 14px; line-height: 1.5; color: var(--text-muted); margin: 0 0 10px 0; }
+.rules-content ul { padding-left: 20px; font-size: 14px; color: var(--text-muted); line-height: 1.5; margin-bottom: 10px;}
+.rules-content li { margin-bottom: 5px; }
 </style>
 </head>
 <body>
 
-<!-- Вернул ту самую музыку (SoundHelix) -->
+<!-- Музыка (SoundHelix) -->
 <audio id="bgm" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3" loop></audio>
 <audio id="sfxClick" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3" preload="auto"></audio>
 <audio id="sfxShift" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3" preload="auto"></audio>
@@ -137,8 +143,7 @@ input:focus { outline: none; border-color: var(--accent); }
     <div class="mm-rules">
       <h3>Как играть</h3>
       <p>Все игроки — шпионы. Каждый тайно является одним из персонажей на поле.</p>
-      <!-- Ссылка на PDF через сервер -->
-      <p style="margin-top:10px;"><a href="/rules.pdf" target="_blank">📖 Открыть полные правила (PDF)</a></p>
+      <p style="margin-top:10px;"><button onclick="document.getElementById('modalRules').hidden = false">📖 Открыть правила</button></p>
     </div>
   </div>
 </div>
@@ -166,7 +171,7 @@ input:focus { outline: none; border-color: var(--accent); }
       <div class="log-list" id="logList"></div>
     </div>
     <div class="board-area">
-      <!-- Кнопки теперь СТРОГО НАД полем -->
+      <!-- Кнопки СТРОГО НАД полем -->
       <div class="action-bar">
         <button class="btn action" id="btnCatch" onclick="toggleMode('catch')">🎯 Поймать</button>
         <button class="btn action" id="btnInt" onclick="toggleMode('interrogate')">🔍 Допрос</button>
@@ -227,6 +232,30 @@ input:focus { outline: none; border-color: var(--accent); }
   </div>
 </div>
 
+<!-- МОДАЛКА ПРАВИЛ -->
+<div class="modal" id="modalRules" hidden>
+  <div class="modal-content" style="max-width: 700px;">
+    <h3>Правила НУАР</h3>
+    <div class="rules-content">
+      <p>Все игроки — шпионы. Каждый тайно является одним из персонажей на поле. Ваша задача — вычислить и «убить» чужих шпионов раньше, чем убьют вас.</p>
+      
+      <h4>Поле</h4>
+      <p>5×5 на 3–4 игроков, 6×6 на 5–6, 7×7 на 7–9. Победа — 3 трофея (3–4 игрока) или 4 трофея (5+).</p>
+
+      <h4>Ход игрока (только ОДНО действие за ход)</h4>
+      <ul>
+        <li><b>Сдвиг.</b> Выберите любой ряд или столбец и сдвиньте все карты на 1 клетку. Вышедшая карта возвращается с противоположной стороны. <i>Нельзя сразу отменять сдвиг предыдущего игрока (тот же ряд в обратную сторону).</i></li>
+        <li><b>Поймать.</b> Укажите персонажа на соседней с вами клетке (по вертикали, горизонтали или диагонали). Если это персонаж другого игрока — он пойман: забираете его как трофей, а он берёт новую тайную личность.</li>
+        <li><b>Допрос.</b> Укажите персонажа рядом с вами (или себя). Все игроки, чьи персонажи стоят рядом с целью (включая владельца личности), поднимают руку. Так вы собираете информацию.</li>
+      </ul>
+
+      <h4>Совет</h4>
+      <p>Внимание, логика и память — три компонента успеха. Следите, кто поднимает руку, кто как двигает поле и кого пытается поймать.</p>
+    </div>
+    <button class="btn primary" style="margin-top:15px;" onclick="document.getElementById('modalRules').hidden = true">Понятно</button>
+  </div>
+</div>
+
 <script src="/socket.io/socket.io.js"></script>
 <script>
 const CHARACTERS = [
@@ -254,6 +283,7 @@ let state = null, mode = null, isAutoJoining = false;
 let boardDOM = {}, currentBoardSize = 0;
 let isActionLocked = false;
 let replayInProgress = false;
+let unlockTimeout = null;
 
 // МУЗЫКА И ЗВУКИ
 let isMusicPlaying = false;
@@ -278,7 +308,7 @@ socket.on('state', s => {
   if (!replayInProgress) {
     handleLog();
     render();
-    isActionLocked = false; 
+    unlockUI(); // Разблокируем кнопки при получении нового состояния
   }
 });
 
@@ -286,8 +316,16 @@ socket.on('errorMsg', msg => {
   if (isAutoJoining) {
     localStorage.removeItem('noar_room');
     window.location.href = window.location.pathname;
-  } else { alert(msg); isActionLocked = false; }
+  } else { 
+    alert(msg); 
+    unlockUI(); // Разблокируем кнопки при ошибке
+  }
 });
+
+function unlockUI() {
+  isActionLocked = false;
+  if (unlockTimeout) clearTimeout(unlockTimeout);
+}
 
 function createRoom() {
   const n = $('inputName').value.trim();
@@ -312,9 +350,13 @@ function leaveRoom() {
 }
 
 function sendAction(msg) { 
-  if (isActionLocked) return; // Жесткая блокировка кликов на клиенте
+  if (isActionLocked) return; 
   isActionLocked = true;
   socket.emit('action', msg); 
+  
+  // Страховка: если сервер не ответил за 2 секунды, разблокируем кнопки
+  if (unlockTimeout) clearTimeout(unlockTimeout);
+  unlockTimeout = setTimeout(unlockUI, 2000);
 }
 
 function changeNick() {
@@ -331,7 +373,7 @@ function handleLog() {
   }
 }
 
-// РЕПЛЕЙ ПРЯМО НА ДОСКЕ (как в шахматах)
+// РЕПЛЕЙ ПРЯМО НА ДОСКЕ
 function replayLog(entry) {
   if (!entry.prevBoard || !entry.currBoard || replayInProgress) return;
   playSfx('sfxClick');
@@ -340,7 +382,6 @@ function replayLog(entry) {
   const n = state.boardSize;
   let cellW = 80, cellH = 110, gap = 4;
 
-  // 1. Мгновенно ставим карты в позицию "ДО"
   for (let i = 0; i < n * n; i++) {
     const chIdx = entry.prevBoard[i];
     const row = Math.floor(i / n), col = i % n;
@@ -352,7 +393,6 @@ function replayLog(entry) {
     }
   }
 
-  // 2. Через 500мс плавно двигаем в позицию "ПОСЛЕ"
   setTimeout(() => {
     for (let i = 0; i < n * n; i++) {
       const chIdx = entry.currBoard[i];
@@ -369,7 +409,6 @@ function replayLog(entry) {
     }
   }, 500);
 
-  // 3. Возвращаем актуальный рендер
   setTimeout(() => {
     replayInProgress = false;
     currentBoardSize = 0; 
@@ -429,9 +468,13 @@ function render() {
 }
 
 function toggleMode(m) { 
-  if (isActionLocked) return;
+  if (isActionLocked || !isMyTurnCheck()) return;
   mode = mode === m ? null : m; 
   render(); 
+}
+
+function isMyTurnCheck() {
+  return state && state.turnId === state.myId && state.phase === 'playing';
 }
 
 function renderBoard(isMyTurn) {
@@ -522,7 +565,10 @@ function createArrow(glyph, axis, index, dir, isMyTurn) {
   b.className = 'arrow'; b.textContent = glyph;
   b.onclick = (e) => { 
     e.stopPropagation();
-    if (isMyTurn && !isActionLocked) { sendAction({type:'shift', axis, index, dir}); } 
+    if (isMyTurn && !isActionLocked) { 
+      playSfx('sfxShift');
+      sendAction({type:'shift', axis, index, dir}); 
+    } 
   };
   return b;
 }
