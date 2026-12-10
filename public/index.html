@@ -74,7 +74,7 @@ input:focus { outline: none; border-color: var(--accent); }
 .cell.dead { filter: grayscale(1) opacity(0.6); }
 .cell.dead::after { content: '❌'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 300%; color: rgba(200,0,0,0.8); background: rgba(0,0,0,0.2); pointer-events: none; }
 .cell.target { border-color: var(--red); box-shadow: 0 0 15px var(--red); cursor: crosshair; z-index: 3; }
-.cell.highlight { border-color: var(--blue); box-shadow: 0 0 15px var(--blue); z-index: 4; }
+.cell.highlight { border-color: var(--blue); box-shadow: 0 0 25px 5px var(--blue); z-index: 4; transition: none; }
 
 .arrow { position: absolute; background: #111; color: var(--accent); border: 2px solid var(--wood-dark); display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 4px; transition: 0.1s; z-index: 5; }
 .arrow:hover { background: var(--accent); color: #000; }
@@ -129,7 +129,7 @@ input:focus { outline: none; border-color: var(--accent); }
 </head>
 <body>
 
-<audio id="bgm" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_24706b033f.mp3?filename=jazz-noir-110145.mp3" loop></audio>
+<audio id="bgm" src="https://archive.org/download/03%20-%20Take%20Five.mp3" loop></audio>
 <audio id="sfxClick" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3" preload="auto"></audio>
 <audio id="sfxShift" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3" preload="auto"></audio>
 <audio id="sfxCatch" src="https://assets.mixkit.co/active_storage/sfx/2620/2620-preview.mp3" preload="auto"></audio>
@@ -210,7 +210,7 @@ input:focus { outline: none; border-color: var(--accent); }
   <div class="modal-content">
     <h3>Настройки</h3>
     <div class="setting-row">
-      <span>Музыка</span>
+      <span>Музыка (Take Five)</span>
       <button class="btn" id="btnMusic" onclick="toggleMusic()">Включить</button>
     </div>
     <div class="setting-row">
@@ -257,7 +257,11 @@ let isMusicPlaying = false;
 function toggleMusic() {
   const bgm = $('bgm');
   if (isMusicPlaying) { bgm.pause(); $('btnMusic').textContent = 'Включить'; }
-  else { bgm.volume = 0.3; bgm.play().catch(e => alert('Ошибка загрузки музыки')); $('btnMusic').textContent = 'Выключить'; }
+  else { 
+    bgm.volume = 0.2; 
+    bgm.play().catch(e => alert('Не удалось загрузить трек. Проверьте интернет.')); 
+    $('btnMusic').textContent = 'Выключить'; 
+  }
   isMusicPlaying = !isMusicPlaying;
 }
 
@@ -321,25 +325,22 @@ function replayLog(entry) {
   if (!entry.prevBoard || !entry.currBoard) return;
   playSfx('sfxClick');
   
-  // Ставим доску на предыдущий ход
   const n = state.boardSize;
-  let cellW = window.innerWidth < 600 ? 40 : 60, gap = 3; // Условные размеры для реплея
+  let cellW = window.innerWidth < 600 ? 40 : 60, gap = 3;
   const boardW = n * cellW + (n - 1) * gap;
   const boardH = n * cellH + (n - 1) * gap;
   
-  // Визуально двигаем карты в состояние "До"
   for (let i = 0; i < n * n; i++) {
     const chIdx = entry.prevBoard[i];
     const row = Math.floor(i / n), col = i % n;
     let el = boardDOM[chIdx];
     if(el) {
-      el.style.transition = 'none'; // Мгновенно
+      el.style.transition = 'none';
       el.style.transform = `translate(${col * (cellW+gap)}px, ${row * (cellH+gap)}px)`;
     }
   }
 
   setTimeout(() => {
-    // Теперь плавно двигаем в состояние "После"
     for (let i = 0; i < n * n; i++) {
       const chIdx = entry.currBoard[i];
       const row = Math.floor(i / n), col = i % n;
@@ -348,7 +349,6 @@ function replayLog(entry) {
         el.style.transition = 'transform 1.5s cubic-bezier(0.2, 0.8, 0.2, 1)';
         el.style.transform = `translate(${col * (cellW+gap)}px, ${row * (cellH+gap)}px)`;
         
-        // Если это был допрос или убийство, подсвечиваем
         if (entry.highlightCells && entry.highlightCells.includes(i)) {
           el.style.boxShadow = '0 0 20px 5px #3498db';
           setTimeout(() => { el.style.boxShadow = ''; }, 2000);
@@ -356,9 +356,8 @@ function replayLog(entry) {
       }
     }
     
-    // Через 1.5 сек возвращаем актуальное состояние
     setTimeout(() => {
-      currentBoardSize = 0; // Принудительный ререндер
+      currentBoardSize = 0;
       render();
     }, 1600);
   }, 100);
@@ -419,7 +418,6 @@ function renderBoard(isMyTurn) {
   const n = state.boardSize;
   const container = $('boardContainer');
   
-  // ДИНАМИЧЕСКИЙ РАЗМЕР ПОД ЭКРАН
   let maxBoardWidth = window.innerWidth < 900 ? window.innerWidth - 40 : window.innerWidth - 600;
   let maxBoardHeight = window.innerWidth < 900 ? window.innerHeight - 250 : window.innerHeight - 200;
   
@@ -461,6 +459,13 @@ function renderBoard(isMyTurn) {
 
   container.querySelectorAll('.arrow').forEach(arrow => arrow.disabled = !isMyTurn);
 
+  // Подсветка допроса (для всех игроков)
+  const lastAction = state.log[state.log.length-1];
+  let highlightCell = -1;
+  if (lastAction && lastAction.kind === 'interrogate' && lastAction.highlightCells) {
+    highlightCell = lastAction.highlightCells[0];
+  }
+
   for (let i = 0; i < n * n; i++) {
     const chIdx = state.board[i];
     const row = Math.floor(i / n), col = i % n;
@@ -484,13 +489,24 @@ function renderBoard(isMyTurn) {
     if (state.dead.includes(chIdx)) el.classList.add('dead');
     if (i === state.myPos) el.classList.add('me-cell');
     
+    // Подсветка для всех, если был допрос
+    if (i === highlightCell) el.classList.add('highlight');
+
     let adj = state.myPos >= 0 && isAdjacent(i, state.myPos, n);
     if (mode === 'interrogate' && isMyTurn && (adj || i === state.myPos) && !state.dead.includes(chIdx)) {
       el.classList.add('target'); 
-      el.onclick = () => { sendAction({type:'interrogate', cell:i}); mode=null; render(); };
+      el.onclick = (e) => { 
+        e.stopPropagation();
+        sendAction({type:'interrogate', cell:i}); 
+        mode=null; render(); 
+      };
     } else if (mode === 'catch' && isMyTurn && adj && !state.dead.includes(chIdx)) {
       el.classList.add('target'); 
-      el.onclick = () => { sendAction({type:'catch', cell:i}); mode=null; render(); };
+      el.onclick = (e) => { 
+        e.stopPropagation();
+        sendAction({type:'catch', cell:i}); 
+        mode=null; render(); 
+      };
     } else { el.onclick = null; }
   }
 }
