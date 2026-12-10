@@ -18,11 +18,10 @@ body {
 [hidden] { display: none !important; }
 h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; margin: 0; }
 
-/* ===== ГЛАВНЫЙ ЭКРАН ===== */
 #mainMenu { 
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   height: 100vh; 
-  background: linear-gradient(rgba(10, 11, 16, 0.7), rgba(10, 11, 16, 0.95)), url('https://images.unsplash.com/photo-1478720568477-152d9b164e26?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;
+  background: linear-gradient(rgba(10, 11, 16, 0.7), rgba(10, 11, 16, 0.95)), url('https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;
 }
 .mm-header { text-align: center; margin-bottom: 40px; }
 .mm-brand { font-family: 'Cinzel', serif; color: var(--accent); font-size: 22px; letter-spacing: 8px; text-shadow: 0 0 15px rgba(229, 192, 90, 0.6); }
@@ -45,20 +44,25 @@ h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; margin: 0; }
 .mm-actions input:focus { outline: none; border-color: var(--accent); }
 .mm-actions .row { display: flex; gap: 10px; }
 
-/* ===== ИГРОВОЙ ЭКРАН ===== */
 #gameScreen { 
   display: flex; flex-direction: column; height: 100vh; overflow: hidden; position: relative;
 }
 #gameScreen::before {
   content: ''; position: absolute; inset: 0; 
-  background: linear-gradient(rgba(10, 11, 16, 0.8), rgba(10, 11, 16, 0.95)), url('https://images.unsplash.com/photo-1478720568477-152d9b164e26?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;
+  background: linear-gradient(rgba(10, 11, 16, 0.8), rgba(10, 11, 16, 0.95)), url('https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;
   filter: blur(8px); z-index: -1; transform: scale(1.05);
 }
+
 .top-bar { height: 60px; background: rgba(15, 20, 28, 0.9); border-bottom: 1px solid var(--border); display: flex; align-items: center; padding: 0 20px; gap: 10px; flex-shrink: 0; backdrop-filter: blur(10px); position: relative; z-index: 2;}
 .player-badge { display: flex; align-items: center; gap: 8px; background: rgba(0,0,0,0.5); padding: 6px 12px; border-radius: 20px; border: 1px solid var(--border); font-size: 14px; }
 .player-badge.turn { border-color: var(--accent); color: var(--accent); font-weight: bold; box-shadow: 0 0 10px rgba(229,192,90,0.3);}
 .player-badge.me { background: #1e293b; }
 .kick-btn { background: var(--red); color: white; border: none; border-radius: 50%; width: 20px; height: 20px; font-size: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; margin-left: 5px; }
+.kick-btn:hover { background: #c0392b; }
+
+/* Код комнаты в правом верхнем углу */
+.room-code-badge { position: absolute; top: 15px; right: 20px; background: rgba(0,0,0,0.8); border: 1px solid var(--accent); padding: 5px 12px; border-radius: 20px; font-size: 14px; color: var(--text); z-index: 30; backdrop-filter: blur(5px); box-shadow: 0 0 10px rgba(229,192,90,0.2);}
+.room-code-badge b { color: var(--accent); letter-spacing: 2px; font-size: 18px;}
 
 .main-area { display: flex; flex: 1; overflow: hidden; position: relative; z-index: 2;}
 .sidebar-left { width: 320px; background: rgba(15, 20, 28, 0.85); border-right: 1px solid var(--border); display: flex; flex-direction: column; flex-shrink: 0; backdrop-filter: blur(10px); }
@@ -105,21 +109,16 @@ h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; margin: 0; }
 .my-trophies .trophy-icon { width: 35px; height: 45px; background: var(--card-bg); border: 1px solid var(--wood-dark); border-radius: 3px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
 .my-trophies .trophy-icon img { width: 100%; height: 100%; object-fit: cover; filter: sepia(0.8); }
 
-.room-code-badge { position: absolute; top: 15px; left: 335px; background: rgba(0,0,0,0.7); border: 1px solid var(--border); padding: 5px 10px; border-radius: 4px; font-size: 13px; color: var(--text-muted); z-index: 30; backdrop-filter: blur(5px);}
-.room-code-badge b { color: var(--accent); letter-spacing: 2px; font-size: 16px;}
-
 .settings-btn { position: absolute; bottom: 20px; right: 20px; width: 44px; height: 44px; background: rgba(0,0,0,0.7); border: 1px solid var(--border); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 22px; z-index: 30; transition: 0.3s; }
 .settings-btn:hover { transform: rotate(90deg); border-color: var(--accent); color: var(--accent); }
 
-/* Лобби */
-#lobbyWaitScreen { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; padding: 20px; background: linear-gradient(rgba(10, 11, 16, 0.8), rgba(10, 11, 16, 0.95)), url('https://images.unsplash.com/photo-1478720568477-152d9b164e26?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat; }
+#lobbyWaitScreen { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; padding: 20px; background: linear-gradient(rgba(10, 11, 16, 0.8), rgba(10, 11, 16, 0.95)), url('https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat; }
 .lobby-box { background: var(--panel); border: 1px solid var(--border); padding: 40px; border-radius: 12px; text-align: center; max-width: 500px; width: 100%; backdrop-filter: blur(15px); box-shadow: 0 20px 50px rgba(0,0,0,0.8); }
 .copy-box { background: rgba(0,0,0,0.5); border: 1px dashed var(--border); padding: 15px; border-radius: 6px; display: flex; align-items: center; justify-content: center; margin: 20px 0; }
 .copy-box input { border: none; background: transparent; color: var(--accent); font-weight: bold; font-size: 28px; text-align: center; letter-spacing: 8px; width: 100%;}
 .lobby-players { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 20px 0; }
 .player-chip { background: var(--card-bg); color: var(--card-text); padding: 8px 16px; border-radius: 20px; font-weight: 600; font-size: 15px; border: 1px solid var(--wood-dark); display: flex; align-items: center; gap: 10px;}
 
-/* Модалки */
 .btn { background: var(--btn-bg); border: 1px solid var(--border); color: var(--text); padding: 12px 20px; border-radius: 6px; cursor: pointer; font-weight: 600; transition: 0.2s; font-family: inherit; font-size: 15px; text-align: center; display: inline-block;}
 .btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); box-shadow: 0 0 10px rgba(229, 192, 90, 0.2); }
 .btn.primary { background: var(--accent); color: #111; border: none; font-weight: 700; }
@@ -290,7 +289,7 @@ function forceLeave() {
   $('lobbyWaitScreen').hidden = true;
   $('gameScreen').hidden = true;
   $('mainMenu').hidden = false;
-  window.location.href = window.location.pathname; // Reload page without URL params
+  window.location.href = window.location.pathname;
 }
 
 socket.on('state', s => {
@@ -305,7 +304,7 @@ socket.on('state', s => {
 
 socket.on('errorMsg', msg => {
   alert(msg); 
-  if (!state) forceLeave(); // If we have no state and get an error, just go back to menu
+  if (!state) forceLeave(); 
 });
 
 function createRoom() {
@@ -389,7 +388,6 @@ function replayLog(entry) {
 }
 
 function render() {
-  // Страховка: если стейта нет, всегда главное меню
   if(!state) {
     $('lobbyWaitScreen').hidden = true;
     $('gameScreen').hidden = true;
@@ -419,10 +417,12 @@ function render() {
 
   $('roomCodeDisplay').textContent = state.code;
 
+  // Топ-бар: рендерим ники и кнопки кика
   $('topPlayers').innerHTML = state.players.map(p => `
     <div class="player-badge ${p.id===state.turnId?'turn':''} ${p.id===state.myId?'me':''}">
       <span>${p.name}</span>
       <div>${p.trophies.map(t=>'🏆').join('')}</div>
+      ${(me.isHost && p.id !== me.id) ? `<button class="kick-btn" onclick="kickPlayer('${p.id}')">✕</button>` : ''}
     </div>
   `).join('');
 
@@ -569,7 +569,6 @@ window.addEventListener('load', () => {
   if(myName) $('inputName').value = myName;
   const roomCode = new URLSearchParams(window.location.search).get('room');
   
-  // Заходим автоматически ТОЛЬКО если код есть в ссылке
   if (roomCode && myName) {
     $('inputCode').value = roomCode.toUpperCase();
     socket.emit('joinRoom', { code: roomCode.toUpperCase(), name: myName, playerId: myId });
