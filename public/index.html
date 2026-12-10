@@ -10,6 +10,10 @@
   --accent: #e5c05a; --border: #334155; --wood: #4a3b32; --wood-dark: #2e241e;
   --card-bg: #e8d5b5; --card-text: #1a1512; --red: #e74c3c; --blue: #3498db; --btn-bg: #1e293b;
 }
+body.light-theme {
+  --bg: #f0f0f0; --panel: rgba(255, 255, 255, 0.95); --text: #222; --text-muted: #666;
+  --border: #ccc; --wood: #d4a373; --wood-dark: #b07d4b; --btn-bg: #e2e8f0;
+}
 * { box-sizing: border-box; }
 body { 
   margin: 0; height: 100vh; color: var(--text); font-family: 'Inter', sans-serif; overflow: hidden; display: flex; flex-direction: column; 
@@ -65,20 +69,32 @@ h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; margin: 0; }
 .room-code-badge { position: absolute; top: 15px; right: 20px; background: rgba(0,0,0,0.8); border: 1px solid var(--accent); padding: 5px 12px; border-radius: 20px; font-size: 14px; color: var(--text); z-index: 30; backdrop-filter: blur(5px); box-shadow: 0 0 10px rgba(229,192,90,0.2);}
 .room-code-badge b { color: var(--accent); letter-spacing: 2px; font-size: 18px;}
 
-.main-area { display: flex; flex: 1; overflow: hidden; position: relative; z-index: 2;}
+.main-area { display: flex; flex: 1; overflow: hidden; position: relative; z-index: 2; padding: 20px; gap: 20px;}
 
-/* Левый журнал (сделал меньше) */
-.sidebar-left { width: 260px; background: rgba(15, 20, 28, 0.85); border-right: 1px solid var(--border); display: flex; flex-direction: column; flex-shrink: 0; backdrop-filter: blur(10px); }
-.sidebar-header { padding: 10px; border-bottom: 1px solid var(--border); font-weight: 700; font-family: 'Cormorant Garamond', serif; font-size: 18px; color: var(--accent); text-align: center; }
-.log-list { flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
-.log-entry { padding: 8px 10px; border-radius: 4px; background: var(--card-bg); color: var(--card-text); border: 1px solid var(--wood-dark); font-size: 12px; cursor: pointer; transition: 0.2s; }
+/* Левый журнал (теперь аккуратный блок) */
+.sidebar-left { 
+  width: 280px; 
+  height: 50vh; /* Высота половины экрана */
+  align-self: flex-start; 
+  background: rgba(15, 20, 28, 0.85); 
+  border: 1px solid var(--border); 
+  border-radius: 12px; 
+  display: flex; 
+  flex-direction: column; 
+  flex-shrink: 0; 
+  backdrop-filter: blur(10px); 
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+.sidebar-header { padding: 15px; border-bottom: 1px solid var(--border); font-weight: 700; font-family: 'Cormorant Garamond', serif; font-size: 20px; color: var(--accent); text-align: center; border-radius: 12px 12px 0 0; background: rgba(0,0,0,0.3);}
+.log-list { flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+.log-entry { padding: 8px 10px; border-radius: 4px; background: var(--card-bg); color: var(--card-text); border: 1px solid var(--wood-dark); font-size: 13px; cursor: pointer; transition: 0.2s; }
 .log-entry:hover { transform: scale(1.02); box-shadow: 0 0 10px rgba(0,0,0,0.5); }
-.log-entry.catch { border-left: 3px solid var(--red); }
-.log-entry.interrogate { border-left: 3px solid var(--blue); }
-.log-entry.win { border-left: 3px solid var(--accent); background: #fdf5e6; }
+.log-entry.catch { border-left: 4px solid var(--red); }
+.log-entry.interrogate { border-left: 4px solid var(--blue); }
+.log-entry.win { border-left: 4px solid var(--accent); background: #fdf5e6; }
 
 /* Центр (Поле) */
-.board-area { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; padding: 20px;}
+.board-area { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; }
 .board-wrapper { position: relative; }
 .board-container { background: var(--wood); border-radius: 8px; box-shadow: 0 20px 50px rgba(0,0,0,0.9); position: relative; border: 4px solid var(--wood-dark); }
 .cards-layer { position: absolute; }
@@ -96,7 +112,21 @@ h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; margin: 0; }
 .arrow:disabled { opacity: 0.2; cursor: not-allowed; }
 
 /* Правый сайдбар */
-.sidebar-right { width: 280px; background: rgba(15, 20, 28, 0.85); border-left: 1px solid var(--border); display: flex; flex-direction: column; padding: 20px; gap: 15px; flex-shrink: 0; position: relative; backdrop-filter: blur(10px);}
+.sidebar-right { 
+  width: 280px; 
+  background: rgba(15, 20, 28, 0.85); 
+  border: 1px solid var(--border); 
+  border-radius: 12px; 
+  display: flex; 
+  flex-direction: column; 
+  padding: 20px; 
+  gap: 15px; 
+  flex-shrink: 0; 
+  position: relative; 
+  backdrop-filter: blur(10px); 
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  height: calc(100vh - 100px);
+}
 .turn-indicator { background: rgba(229, 192, 90, 0.1); border: 1px solid var(--accent); border-radius: 6px; padding: 12px; text-align: center; font-family: 'Cormorant Garamond', serif; font-size: 20px; color: var(--accent); }
 .turn-indicator.me { background: var(--accent); color: #111; font-weight: 700; box-shadow: 0 0 15px rgba(229,192,90,0.4); }
 .my-card-box { text-align: center; }
@@ -110,7 +140,7 @@ h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; margin: 0; }
 .my-trophies .trophy-icon img { width: 100%; height: 100%; object-fit: cover; filter: sepia(0.8); }
 
 /* Кнопки действий под карточкой */
-.action-bar { display: flex; flex-direction: column; gap: 10px; margin-top: 15px; }
+.action-bar { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
 .btn.action { font-size: 16px; padding: 12px 20px; border-radius: 8px; background: rgba(30, 41, 59, 0.9); border: 2px solid var(--border); color: var(--text); font-family: 'Cormorant Garamond', serif; font-weight: 700; text-transform: uppercase; transition: 0.1s; backdrop-filter: blur(5px); cursor: pointer; width: 100%;}
 .btn.action.active { background: var(--accent); color: #111; border-color: #fff; box-shadow: 0 0 15px rgba(229,192,90,0.5); }
 .btn.action:disabled { opacity: 0.5; cursor: not-allowed; }
@@ -206,15 +236,18 @@ h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; margin: 0; }
   <div class="room-code-badge">Комната: <b id="roomCodeDisplay">0000</b></div>
   
   <div class="main-area">
+    <!-- Журнал ограничен по высоте -->
     <div class="sidebar-left">
       <div class="sidebar-header">ЖУРНАЛ</div>
       <div class="log-list" id="logList"></div>
     </div>
+    
     <div class="board-area">
       <div class="board-wrapper" id="boardWrapper">
         <div class="board-container" id="boardContainer"></div>
       </div>
     </div>
+    
     <div class="sidebar-right">
       <div class="turn-indicator" id="turnIndicator">Ход: ...</div>
       <div class="my-card-box">
@@ -225,7 +258,7 @@ h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; margin: 0; }
         </div>
         <div class="my-trophies" id="myTrophies"></div>
         
-        <!-- Кнопки перенесены сюда -->
+        <!-- Кнопки в правом сайдбаре -->
         <div class="action-bar">
           <button class="btn action" id="btnCatch" onclick="toggleMode('catch')">🎯 Поймать</button>
           <button class="btn action" id="btnInt" onclick="toggleMode('interrogate')">🔍 Допрос</button>
@@ -242,6 +275,10 @@ h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; margin: 0; }
     <div class="setting-row">
       <span>Звуки игры</span>
       <input type="range" id="sfxVol" min="0" max="1" step="0.1" value="0.5" oninput="updateVol()" style="width: 100px;">
+    </div>
+    <div class="setting-row">
+      <span>Светлая тема</span>
+      <input type="checkbox" id="toggleTheme" onchange="document.body.classList.toggle('light-theme')">
     </div>
     <div class="setting-row">
       <span>Сменить ник</span>
@@ -382,12 +419,9 @@ function replayLog(entry) {
   replayInProgress = true;
   
   const n = state.boardSize;
-  let cellW = 80, cellH = 110, gap = 4;
-  
-  // Расчет размеров для реплея
-  const cellStyle = getComputedStyle(document.documentElement);
-  const maxW = parseInt(cellStyle.getPropertyValue('--cellW')) || 80;
-  const maxH = parseInt(cellStyle.getPropertyValue('--cellH')) || 110;
+  const cellW = parseInt(document.documentElement.style.getPropertyValue('--cellW')) || 80;
+  const cellH = parseInt(document.documentElement.style.getPropertyValue('--cellH')) || 110;
+  const gap = 4;
 
   for (let i = 0; i < n * n; i++) {
     const chIdx = entry.prevBoard[i];
@@ -395,7 +429,7 @@ function replayLog(entry) {
     let el = boardDOM[chIdx];
     if(el) {
       el.style.transition = 'none';
-      el.style.transform = `translate(${col * (maxW+gap)}px, ${row * (maxH+gap)}px)`;
+      el.style.transform = `translate(${col * (cellW+gap)}px, ${row * (cellH+gap)}px)`;
       el.style.boxShadow = ''; 
     }
   }
@@ -407,7 +441,7 @@ function replayLog(entry) {
       let el = boardDOM[chIdx];
       if(el) {
         el.style.transition = 'transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1)';
-        el.style.transform = `translate(${col * (maxW+gap)}px, ${row * (maxH+gap)}px)`;
+        el.style.transform = `translate(${col * (cellW+gap)}px, ${row * (cellH+gap)}px)`;
         
         if (entry.highlightCells && entry.highlightCells.includes(i)) {
           el.style.boxShadow = '0 0 25px 5px #3498db';
@@ -453,10 +487,11 @@ function render() {
 
   $('roomCodeDisplay').textContent = state.code;
 
+  // Топ-бар с черепами
   $('topPlayers').innerHTML = state.players.map(p => `
     <div class="player-badge ${p.id===state.turnId?'turn':''} ${p.id===state.myId?'me':''}">
       <span>${p.name}</span>
-      <div>${p.trophies.map(t=>'🏆').join('')}</div>
+      <div>${p.trophies.map(t=>'💀').join('')}</div>
       ${(me.isHost && p.id !== me.id) ? `<button class="kick-btn" onclick="kickPlayer('${p.id}')">✕</button>` : ''}
     </div>
   `).join('');
@@ -508,9 +543,8 @@ function renderBoard(isMyTurn) {
   const n = state.boardSize;
   const container = $('boardContainer');
   
-  // Рассчитываем размер поля под экран
-  const availWidth = window.innerWidth - 260 - 280 - 100; // минус сайдабары и отступы
-  const availHeight = window.innerHeight - 100; // минус топ-бар и отступы
+  const availWidth = window.innerWidth - 280 - 280 - 80;
+  const availHeight = window.innerHeight - 100;
   const gap = 4;
   
   let cellW = Math.floor((availWidth - (n - 1) * gap) / n);
@@ -520,52 +554,46 @@ function renderBoard(isMyTurn) {
     cellH = Math.floor((availHeight - (n - 1) * gap) / n);
     cellW = Math.floor(cellH / 1.4);
   }
-  
-  // Ограничиваем максимальный размер, чтобы не было слишком огромным
   cellW = Math.min(cellW, 110);
   cellH = Math.min(cellH, 150);
 
   const boardW = n * cellW + (n - 1) * gap;
   const boardH = n * cellH + (n - 1) * gap;
 
-  // Сохраняем в css переменные для реплея
   document.documentElement.style.setProperty('--cellW', cellW);
   document.documentElement.style.setProperty('--cellH', cellH);
 
   if (currentBoardSize !== n || container.innerHTML === '') {
     currentBoardSize = n;
     container.innerHTML = ''; boardDOM = {};
-    container.style.width = (boardW + 60) + 'px'; 
-    container.style.height = (boardH + 60) + 'px';
+    
+    // Увеличиваем рамку, чтобы стрелки не вылезали
+    container.style.width = (boardW + 80) + 'px'; 
+    container.style.height = (boardH + 80) + 'px';
     
     const cardsLayer = document.createElement('div');
     cardsLayer.className = 'cards-layer';
-    cardsLayer.style.left = '30px'; cardsLayer.style.top = '30px';
+    cardsLayer.style.left = '40px'; cardsLayer.style.top = '40px';
     cardsLayer.style.width = boardW + 'px'; cardsLayer.style.height = boardH + 'px';
     container.appendChild(cardsLayer);
 
-    // Стрелки перевернуты!
+    // Стрелки
     for (let i = 0; i < n; i++) {
-      // Верхняя: указывает ВВЕРХ (▲). dir = -1 (двигает вверх)
-      let aTop = createArrow('▲', 'col', i, -1, isMyTurn);
-      aTop.style.left = (i * (cellW + gap) + cellW/2 - 12) + 'px'; aTop.style.top = '-35px'; cardsLayer.appendChild(aTop);
+      let aTop = createArrow('▲', 'col', i, -1);
+      aTop.style.left = (i * (cellW + gap) + cellW/2 - 14) + 'px'; aTop.style.top = '-32px'; cardsLayer.appendChild(aTop);
       
-      // Нижняя: указывает ВНИЗ (▼). dir = 1 (двигает вниз)
-      let aBot = createArrow('▼', 'col', i, 1, isMyTurn);
-      aBot.style.left = (i * (cellW + gap) + cellW/2 - 12) + 'px'; aBot.style.top = (boardH + 10) + 'px'; cardsLayer.appendChild(aBot);
+      let aBot = createArrow('▼', 'col', i, 1);
+      aBot.style.left = (i * (cellW + gap) + cellW/2 - 14) + 'px'; aBot.style.top = (boardH + 8) + 'px'; cardsLayer.appendChild(aBot);
       
-      // Левая: указывает ВЛЕВО (◀). dir = -1 (двигает влево)
-      let aLeft = createArrow('◀', 'row', i, -1, isMyTurn);
-      aLeft.style.left = '-35px'; aLeft.style.top = (i * (cellH + gap) + cellH/2 - 12) + 'px'; cardsLayer.appendChild(aLeft);
+      let aLeft = createArrow('◀', 'row', i, -1);
+      aLeft.style.left = '-32px'; aLeft.style.top = (i * (cellH + gap) + cellH/2 - 14) + 'px'; cardsLayer.appendChild(aLeft);
       
-      // Правая: указывает ВПРАВО (▶). dir = 1 (двигает вправо)
-      let aRight = createArrow('▶', 'row', i, 1, isMyTurn);
-      aRight.style.left = (boardW + 10) + 'px'; aRight.style.top = (i * (cellH + gap) + cellH/2 - 12) + 'px'; cardsLayer.appendChild(aRight);
+      let aRight = createArrow('▶', 'row', i, 1);
+      aRight.style.left = (boardW + 8) + 'px'; aRight.style.top = (i * (cellH + gap) + cellH/2 - 14) + 'px'; cardsLayer.appendChild(aRight);
     }
   } else {
-    // Обновляем размеры, если изменился экран
-    container.style.width = (boardW + 60) + 'px'; 
-    container.style.height = (boardH + 60) + 'px';
+    container.style.width = (boardW + 80) + 'px'; 
+    container.style.height = (boardH + 80) + 'px';
     const layer = container.querySelector('.cards-layer');
     if (layer) {
       layer.style.width = boardW + 'px';
@@ -573,7 +601,9 @@ function renderBoard(isMyTurn) {
     }
   }
 
-  container.querySelectorAll('.arrow').forEach(arrow => arrow.disabled = !isMyTurn);
+  container.querySelectorAll('.arrow').forEach(arrow => {
+    arrow.disabled = !isMyTurn;
+  });
 
   const lastAction = state.log[state.log.length-1];
   let highlightCell = -1;
@@ -597,7 +627,7 @@ function renderBoard(isMyTurn) {
       container.querySelector('.cards-layer').appendChild(el);
       boardDOM[chIdx] = el;
     } else {
-      el.style.transition = 'transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1)'; // Ускоренная анимация
+      el.style.transition = 'transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1)'; 
       el.style.width = cellW + 'px'; el.style.height = cellH + 'px';
       el.style.transform = `translate(${targetX}px, ${targetY}px)`;
       el.style.setProperty('--tx', targetX + 'px'); el.style.setProperty('--ty', targetY + 'px');
@@ -627,12 +657,13 @@ function renderBoard(isMyTurn) {
   }
 }
 
-function createArrow(glyph, axis, index, dir, isMyTurn) {
+function createArrow(glyph, axis, index, dir) {
   const b = document.createElement('div');
   b.className = 'arrow'; b.textContent = glyph;
   b.onclick = (e) => { 
     e.stopPropagation();
-    if (isMyTurn) { 
+    // ГЛАВНЫЙ ФИКС: проверяем глобальный стейт, а не замыкание!
+    if (state && state.turnId === state.myId && state.phase === 'playing') { 
       playSfx('sfxShift');
       sendAction({type:'shift', axis, index, dir}); 
     } 
