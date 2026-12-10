@@ -50,30 +50,28 @@ const makeCode = () => Array.from({length:4},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ234567
 
 function log(r, text, kind='info') {
   r.logSeq++;
-  r.log.push({ id: r.logSeq, text, kind });
+  // Сохраняем снимок доски для истории
+  r.log.push({ id: r.logSeq, text, kind, boardSnapshot: [...r.board], deadSnapshot: Array.from(r.dead) });
   if(r.log.length > 100) r.log.shift();
 }
 
 function broadcast(r) {
   r.players.forEach(p => {
-    if (p.socketId) {
-      io.to(p.socketId).emit('state', sanitize(r, p.id));
-    }
+    if (p.socketId) io.to(p.socketId).emit('state', sanitize(r, p.id));
   });
 }
 
 function sanitize(r, pid) {
   const me = r.players.find(p => p.id === pid);
   return {
-    code: r.code, phase: r.phase, boardSize: r.boardSize,
-    board: r.board, dead: Array.from(r.dead),
+    code: r.code, phase: r.phase, boardSize: r.boardSize, board: r.board, dead: Array.from(r.dead),
     players: r.players.map(p => ({ 
-      id:p.id, name:p.name, trophies:p.trophies, connected:p.connected, isHost:p.id===r.hostId, 
-      charIndex: p.id===pid ? p.charIndex : null 
+      id:p.id, name:p.name, trophies:p.trophies, connected:p.connected, isHost:p.id===r.hostId, charIndex: p.id===pid ? p.charIndex : null 
     })),
     myId: pid, myPos: me && me.charIndex != null ? r.board.indexOf(me.charIndex) : -1,
     turnId: r.players[r.turn] ? r.players[r.turn].id : null,
-    trophiesToWin: r.trophiesToWin, winnerId: r.winner, log: r.log
+    trophiesToWin: r.trophiesToWin, winnerId: r.winner, log: r.log,
+    isPrivate: r.isPrivate, gameMode: r.gameMode
   };
 }
 
@@ -83,13 +81,17 @@ function startGame(r) {
   r.boardSize = size;
   const selected = shuffle([...Array(CHARACTERS.length).keys()]).slice(0, size*size);
   r.board = shuffle(selected);
-  r.dead = new Set();
-  r.log = []; r.logSeq = 0; r.winner = null;
+  r.dead = new Set(); r.log = []; r.logSeq = 0; r.winner = null;
   r.trophiesToWin = n <= 4 ? 3 : 4;
+  
+  // Случайная выдача личностей
   const assigned = shuffle(r.board.slice()).slice(0,n);
   r.players.forEach((p,i) => { p.charIndex = assigned[i]; p.trophies = []; });
-  r.turn = Math.floor(Math.random()*n);
+  
+  // Случайный первый ход
+  r.turn = Math.floor(Math.random()*n); 
   r.phase = 'playing';
+  
   log(r, `🎬 Игра началась. Поле ${size}×${size}. Победа — ${r.trophiesToWin} трофея.`, 'info');
 }
 
@@ -98,16 +100,20 @@ function endTurn(r) {
   let next = (r.turn+1)%n, guard = 0;
   while(!r.players[next].connected && guard < n) { next=(next+1)%n; guard++; }
   r.turn = next;
+  r.lastActionTime = Date.now(); // Защита от спама
 }
 
 io.on('connection', socket => {
   socket.on('createRoom', ({ name, playerId }) => {
     const code = makeCode();
-    const r = { code, hostId: playerId, phase: 'lobby', players: [], board: [], dead: new Set(), turn: 0, log: [], logSeq: 0, trophiesToWin: 3, winner: null, boardSize: 5 };
+    const r = { 
+      code, hostId: playerId, phase: 'lobby', players: [], board: [], dead: new Set(), 
+      turn: 0, log: [], logSeq: 0, trophiesToWin: 3, winner: null, boardSize: 5, 
+      isPrivate: false, gameMode: 'spy', lastActionTime: 0
+    };
     r.players.push({ id: playerId, name, charIndex: null, trophies: [], connected: true, socketId: socket.id });
     rooms.set(code, r);
-    socket.join(code);
-    socket.roomCode = code; socket.playerId = playerId;
+    socket.join(code); socket.roomCode = code; socket.playerId = playerId;
     broadcast(r);
   });
 
@@ -115,15 +121,15 @@ io.on('connection', socket => {
     const r = rooms.get(code);
     if (!r) return socket.emit('errorMsg', 'Комната не найдена');
     
+    // Если игрок уже есть (например, перезагрузил страницу)
     let p = r.players.find(x => x.id === playerId);
-    if (p) {
-      p.connected = true; p.socketId = socket.id; p.name = name;
+    if (p) { 
+      p.connected = true; p.socketId = socket.id; p.name = name; 
     } else {
-      if (r.phase !== 'lobby') return socket.emit('errorMsg', 'Игра уже началась');
+      // Заход во время игры (в зал ожидания)
       r.players.push({ id: playerId, name, charIndex: null, trophies: [], connected: true, socketId: socket.id });
     }
-    socket.join(code);
-    socket.roomCode = code; socket.playerId = playerId;
+    socket.join(code); socket.roomCode = code; socket.playerId = playerId;
     broadcast(r);
   });
 
@@ -134,7 +140,22 @@ io.on('connection', socket => {
 
     if (msg.type === 'startGame') {
       if (player.id !== r.hostId) return;
-      startGame(r);
+      startGame(r); return broadcast(r);
+    }
+
+    if (msg.type === 'kick') {
+      if (player.id !== r.hostId) return;
+      const kickId = msg.playerId;
+      r.players = r.players.filter(p => p.id !== kickId);
+      // Если удалили того, чей сейчас ход - передаем ход дальше
+      if (r.phase === 'playing' && r.players[r.turn] && r.players[r.turn].id === kickId) endTurn(r);
+      return broadcast(r);
+    }
+
+    if (msg.type === 'changeSettings') {
+      if (player.id !== r.hostId) return;
+      if (msg.isPrivate !== undefined) r.isPrivate = msg.isPrivate;
+      if (msg.gameMode !== undefined) r.gameMode = msg.gameMode;
       return broadcast(r);
     }
     
@@ -144,6 +165,9 @@ io.on('connection', socket => {
     }
 
     if (r.phase !== 'playing' || r.players[r.turn].id !== player.id) return;
+    // Защита от двойного клика (не чаще 1 действия в секунду)
+    if (Date.now() - r.lastActionTime < 1000) return;
+    r.lastActionTime = Date.now();
 
     const n = r.boardSize;
     if (msg.type === 'shift') {
@@ -157,7 +181,7 @@ io.on('connection', socket => {
         if(dir===1) col.unshift(col.pop()); else col.push(col.shift());
         for(let i=0;i<n;i++) r.board[i*n+index] = col[i];
       }
-      log(r, `↔️ ${player.name} сдвинул ряд/столбец`, 'info');
+      log(r, `↔️ ${player.name} сдвинул ряд/столбец`, 'shift');
       endTurn(r); return broadcast(r);
     }
 
@@ -175,13 +199,9 @@ io.on('connection', socket => {
         const options = r.board.filter(c => !r.dead.has(c) && !held.has(c));
         if (options.length) victim.charIndex = options[Math.floor(Math.random()*options.length)];
         if (player.trophies.length >= r.trophiesToWin) {
-          r.phase = 'over'; r.winner = player.id;
-          log(r, `🏆 ${player.name} побеждает!`, 'win');
-          return broadcast(r);
+          r.phase = 'over'; r.winner = player.id; log(r, `🏆 ${player.name} побеждает!`, 'win'); return broadcast(r);
         }
-      } else {
-        log(r, `❌ ${player.name} промахнулся.`, 'catchFail');
-      }
+      } else { log(r, `❌ ${player.name} промахнулся.`, 'catchFail'); }
       endTurn(r); return broadcast(r);
     }
 
