@@ -18,6 +18,7 @@ body {
 [hidden] { display: none !important; }
 h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; margin: 0; }
 
+/* ===== ГЛАВНЫЙ ЭКРАН ===== */
 #mainMenu { 
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   height: 100vh; 
@@ -44,6 +45,7 @@ h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; margin: 0; }
 .mm-actions input:focus { outline: none; border-color: var(--accent); }
 .mm-actions .row { display: flex; gap: 10px; }
 
+/* ===== ИГРОВОЙ ЭКРАН ===== */
 #gameScreen { 
   display: flex; flex-direction: column; height: 100vh; overflow: hidden; position: relative;
 }
@@ -60,30 +62,27 @@ h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; margin: 0; }
 .kick-btn { background: var(--red); color: white; border: none; border-radius: 50%; width: 20px; height: 20px; font-size: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; margin-left: 5px; }
 .kick-btn:hover { background: #c0392b; }
 
-/* Код комнаты в правом верхнем углу */
 .room-code-badge { position: absolute; top: 15px; right: 20px; background: rgba(0,0,0,0.8); border: 1px solid var(--accent); padding: 5px 12px; border-radius: 20px; font-size: 14px; color: var(--text); z-index: 30; backdrop-filter: blur(5px); box-shadow: 0 0 10px rgba(229,192,90,0.2);}
 .room-code-badge b { color: var(--accent); letter-spacing: 2px; font-size: 18px;}
 
 .main-area { display: flex; flex: 1; overflow: hidden; position: relative; z-index: 2;}
-.sidebar-left { width: 320px; background: rgba(15, 20, 28, 0.85); border-right: 1px solid var(--border); display: flex; flex-direction: column; flex-shrink: 0; backdrop-filter: blur(10px); }
-.sidebar-header { padding: 15px; border-bottom: 1px solid var(--border); font-weight: 700; font-family: 'Cormorant Garamond', serif; font-size: 22px; color: var(--accent); text-align: center; }
-.log-list { flex: 1; overflow-y: auto; padding: 15px; display: flex; flex-direction: column; gap: 10px; }
-.log-entry { padding: 10px 12px; border-radius: 4px; background: var(--card-bg); color: var(--card-text); border: 1px solid var(--wood-dark); font-size: 14px; cursor: pointer; transition: 0.2s; }
+
+/* Левый журнал (сделал меньше) */
+.sidebar-left { width: 260px; background: rgba(15, 20, 28, 0.85); border-right: 1px solid var(--border); display: flex; flex-direction: column; flex-shrink: 0; backdrop-filter: blur(10px); }
+.sidebar-header { padding: 10px; border-bottom: 1px solid var(--border); font-weight: 700; font-family: 'Cormorant Garamond', serif; font-size: 18px; color: var(--accent); text-align: center; }
+.log-list { flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
+.log-entry { padding: 8px 10px; border-radius: 4px; background: var(--card-bg); color: var(--card-text); border: 1px solid var(--wood-dark); font-size: 12px; cursor: pointer; transition: 0.2s; }
 .log-entry:hover { transform: scale(1.02); box-shadow: 0 0 10px rgba(0,0,0,0.5); }
-.log-entry.catch { border-left: 4px solid var(--red); }
-.log-entry.interrogate { border-left: 4px solid var(--blue); }
-.log-entry.win { border-left: 4px solid var(--accent); background: #fdf5e6; }
+.log-entry.catch { border-left: 3px solid var(--red); }
+.log-entry.interrogate { border-left: 3px solid var(--blue); }
+.log-entry.win { border-left: 3px solid var(--accent); background: #fdf5e6; }
 
-.board-area { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; }
-.action-bar { display: flex; gap: 15px; margin-bottom: 20px; z-index: 10; }
-.btn.action { font-size: 18px; padding: 15px 40px; border-radius: 8px; background: rgba(30, 41, 59, 0.9); border: 2px solid var(--border); color: var(--text); font-family: 'Cormorant Garamond', serif; font-weight: 700; text-transform: uppercase; transition: 0.1s; backdrop-filter: blur(5px); }
-.btn.action.active { background: var(--accent); color: #111; border-color: #fff; box-shadow: 0 0 15px rgba(229,192,90,0.5); }
-.btn.action:active { transform: translateY(2px); }
-
+/* Центр (Поле) */
+.board-area { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; padding: 20px;}
 .board-wrapper { position: relative; }
-.board-container { background: var(--wood); border-radius: 8px; box-shadow: 0 20px 50px rgba(0,0,0,0.9); position: relative; border: 3px solid var(--wood-dark); }
+.board-container { background: var(--wood); border-radius: 8px; box-shadow: 0 20px 50px rgba(0,0,0,0.9); position: relative; border: 4px solid var(--wood-dark); }
 .cards-layer { position: absolute; }
-.cell { position: absolute; left: 0; top: 0; background: var(--card-bg); border: 2px solid var(--wood-dark); border-radius: 4px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 3px; overflow: hidden; transition: transform 1.5s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.2s, box-shadow 0.2s; will-change: transform; box-shadow: 1px 1px 3px rgba(0,0,0,0.4); }
+.cell { position: absolute; left: 0; top: 0; background: var(--card-bg); border: 2px solid var(--wood-dark); border-radius: 4px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 4px; overflow: hidden; transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.2s, box-shadow 0.2s; will-change: transform; box-shadow: 1px 1px 3px rgba(0,0,0,0.4); }
 .cell img { width: 100%; object-fit: cover; filter: sepia(0.8) contrast(1.2) brightness(0.9); border-radius: 2px; pointer-events: none; }
 .cell .name { font-weight: 800; color: var(--card-text); text-transform: uppercase; width: 100%; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
 .cell.me-cell { border-color: var(--accent); box-shadow: 0 0 15px var(--accent); z-index: 2; }
@@ -92,11 +91,12 @@ h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; margin: 0; }
 .cell.target { border-color: var(--red); box-shadow: 0 0 15px var(--red); cursor: crosshair; z-index: 3; }
 .cell.highlight { border-color: var(--blue); box-shadow: 0 0 25px 5px var(--blue); z-index: 4; transition: none; }
 
-.arrow { position: absolute; background: rgba(0,0,0,0.7); color: var(--accent); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 4px; transition: 0.1s; z-index: 5; }
+.arrow { position: absolute; background: rgba(0,0,0,0.7); color: var(--accent); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 4px; transition: 0.1s; z-index: 5; font-size: 14px;}
 .arrow:hover { background: var(--accent); color: #000; }
 .arrow:disabled { opacity: 0.2; cursor: not-allowed; }
 
-.sidebar-right { width: 300px; background: rgba(15, 20, 28, 0.85); border-left: 1px solid var(--border); display: flex; flex-direction: column; padding: 20px; gap: 20px; flex-shrink: 0; position: relative; backdrop-filter: blur(10px);}
+/* Правый сайдбар */
+.sidebar-right { width: 280px; background: rgba(15, 20, 28, 0.85); border-left: 1px solid var(--border); display: flex; flex-direction: column; padding: 20px; gap: 15px; flex-shrink: 0; position: relative; backdrop-filter: blur(10px);}
 .turn-indicator { background: rgba(229, 192, 90, 0.1); border: 1px solid var(--accent); border-radius: 6px; padding: 12px; text-align: center; font-family: 'Cormorant Garamond', serif; font-size: 20px; color: var(--accent); }
 .turn-indicator.me { background: var(--accent); color: #111; font-weight: 700; box-shadow: 0 0 15px rgba(229,192,90,0.4); }
 .my-card-box { text-align: center; }
@@ -109,9 +109,17 @@ h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; margin: 0; }
 .my-trophies .trophy-icon { width: 35px; height: 45px; background: var(--card-bg); border: 1px solid var(--wood-dark); border-radius: 3px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
 .my-trophies .trophy-icon img { width: 100%; height: 100%; object-fit: cover; filter: sepia(0.8); }
 
+/* Кнопки действий под карточкой */
+.action-bar { display: flex; flex-direction: column; gap: 10px; margin-top: 15px; }
+.btn.action { font-size: 16px; padding: 12px 20px; border-radius: 8px; background: rgba(30, 41, 59, 0.9); border: 2px solid var(--border); color: var(--text); font-family: 'Cormorant Garamond', serif; font-weight: 700; text-transform: uppercase; transition: 0.1s; backdrop-filter: blur(5px); cursor: pointer; width: 100%;}
+.btn.action.active { background: var(--accent); color: #111; border-color: #fff; box-shadow: 0 0 15px rgba(229,192,90,0.5); }
+.btn.action:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn.action:active { transform: translateY(2px); }
+
 .settings-btn { position: absolute; bottom: 20px; right: 20px; width: 44px; height: 44px; background: rgba(0,0,0,0.7); border: 1px solid var(--border); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 22px; z-index: 30; transition: 0.3s; }
 .settings-btn:hover { transform: rotate(90deg); border-color: var(--accent); color: var(--accent); }
 
+/* Лобби */
 #lobbyWaitScreen { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; padding: 20px; background: linear-gradient(rgba(10, 11, 16, 0.8), rgba(10, 11, 16, 0.95)), url('https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat; }
 .lobby-box { background: var(--panel); border: 1px solid var(--border); padding: 40px; border-radius: 12px; text-align: center; max-width: 500px; width: 100%; backdrop-filter: blur(15px); box-shadow: 0 20px 50px rgba(0,0,0,0.8); }
 .copy-box { background: rgba(0,0,0,0.5); border: 1px dashed var(--border); padding: 15px; border-radius: 6px; display: flex; align-items: center; justify-content: center; margin: 20px 0; }
@@ -119,6 +127,7 @@ h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; margin: 0; }
 .lobby-players { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 20px 0; }
 .player-chip { background: var(--card-bg); color: var(--card-text); padding: 8px 16px; border-radius: 20px; font-weight: 600; font-size: 15px; border: 1px solid var(--wood-dark); display: flex; align-items: center; gap: 10px;}
 
+/* Кнопки и Модалки */
 .btn { background: var(--btn-bg); border: 1px solid var(--border); color: var(--text); padding: 12px 20px; border-radius: 6px; cursor: pointer; font-weight: 600; transition: 0.2s; font-family: inherit; font-size: 15px; text-align: center; display: inline-block;}
 .btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); box-shadow: 0 0 10px rgba(229, 192, 90, 0.2); }
 .btn.primary { background: var(--accent); color: #111; border: none; font-weight: 700; }
@@ -132,6 +141,13 @@ h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; margin: 0; }
 .setting-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 15px;}
 .setting-row:last-child { border-bottom: none; }
 .setting-row select { background: #0a0b10; color: var(--text); border: 1px solid var(--border); padding: 8px; border-radius: 4px; outline: none; }
+
+/* Всплывающие уведомления */
+#toastContainer { position: fixed; top: 80px; left: 50%; transform: translateX(-50%); z-index: 200; display: flex; flex-direction: column; gap: 10px; pointer-events: none; }
+.toast { background: rgba(0,0,0,0.9); border: 1px solid var(--red); color: white; padding: 12px 24px; border-radius: 30px; font-size: 16px; font-weight: bold; box-shadow: 0 10px 30px rgba(0,0,0,0.8); animation: slideDown 0.3s ease, fadeOut 0.3s ease 2.7s forwards; }
+@keyframes slideDown { from { transform: translateY(-20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }
+
 </style>
 </head>
 <body>
@@ -139,6 +155,8 @@ h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; margin: 0; }
 <audio id="sfxClick" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3" preload="auto"></audio>
 <audio id="sfxShift" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3" preload="auto"></audio>
 <audio id="sfxCatch" src="https://assets.mixkit.co/active_storage/sfx/2620/2620-preview.mp3" preload="auto"></audio>
+
+<div id="toastContainer"></div>
 
 <div id="mainMenu">
   <div class="mm-header">
@@ -189,14 +207,10 @@ h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; margin: 0; }
   
   <div class="main-area">
     <div class="sidebar-left">
-      <div class="sidebar-header">ЖУРНАЛ СОБЫТИЙ</div>
+      <div class="sidebar-header">ЖУРНАЛ</div>
       <div class="log-list" id="logList"></div>
     </div>
     <div class="board-area">
-      <div class="action-bar">
-        <button class="btn action" id="btnCatch" onclick="toggleMode('catch')">🎯 Поймать</button>
-        <button class="btn action" id="btnInt" onclick="toggleMode('interrogate')">🔍 Допрос</button>
-      </div>
       <div class="board-wrapper" id="boardWrapper">
         <div class="board-container" id="boardContainer"></div>
       </div>
@@ -210,6 +224,12 @@ h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; margin: 0; }
           <div class="name" id="myName"></div>
         </div>
         <div class="my-trophies" id="myTrophies"></div>
+        
+        <!-- Кнопки перенесены сюда -->
+        <div class="action-bar">
+          <button class="btn action" id="btnCatch" onclick="toggleMode('catch')">🎯 Поймать</button>
+          <button class="btn action" id="btnInt" onclick="toggleMode('interrogate')">🔍 Допрос</button>
+        </div>
       </div>
       <div class="settings-btn" onclick="document.getElementById('modalSettings').hidden = false">⚙️</div>
     </div>
@@ -282,6 +302,14 @@ function updateVol() {
 }
 function playSfx(id) { try { $(id).currentTime = 0; $(id).play(); } catch(e) {} }
 
+function showToast(text) {
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.textContent = text;
+  $('toastContainer').appendChild(t);
+  setTimeout(() => t.remove(), 3000);
+}
+
 function forceLeave() {
   localStorage.removeItem('noar_room');
   state = null;
@@ -340,7 +368,10 @@ function handleLog() {
   if(!state.log) return;
   const last = state.log[state.log.length-1];
   if(last) {
-    if(last.kind === 'catch') playSfx('sfxCatch');
+    if(last.kind === 'catch') {
+      playSfx('sfxCatch');
+      showToast(last.text);
+    }
     else if(last.kind === 'shift') playSfx('sfxShift');
   }
 }
@@ -352,6 +383,11 @@ function replayLog(entry) {
   
   const n = state.boardSize;
   let cellW = 80, cellH = 110, gap = 4;
+  
+  // Расчет размеров для реплея
+  const cellStyle = getComputedStyle(document.documentElement);
+  const maxW = parseInt(cellStyle.getPropertyValue('--cellW')) || 80;
+  const maxH = parseInt(cellStyle.getPropertyValue('--cellH')) || 110;
 
   for (let i = 0; i < n * n; i++) {
     const chIdx = entry.prevBoard[i];
@@ -359,7 +395,7 @@ function replayLog(entry) {
     let el = boardDOM[chIdx];
     if(el) {
       el.style.transition = 'none';
-      el.style.transform = `translate(${col * (cellW+gap)}px, ${row * (cellH+gap)}px)`;
+      el.style.transform = `translate(${col * (maxW+gap)}px, ${row * (maxH+gap)}px)`;
       el.style.boxShadow = ''; 
     }
   }
@@ -370,8 +406,8 @@ function replayLog(entry) {
       const row = Math.floor(i / n), col = i % n;
       let el = boardDOM[chIdx];
       if(el) {
-        el.style.transition = 'transform 1.5s cubic-bezier(0.2, 0.8, 0.2, 1)';
-        el.style.transform = `translate(${col * (cellW+gap)}px, ${row * (cellH+gap)}px)`;
+        el.style.transition = 'transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1)';
+        el.style.transform = `translate(${col * (maxW+gap)}px, ${row * (maxH+gap)}px)`;
         
         if (entry.highlightCells && entry.highlightCells.includes(i)) {
           el.style.boxShadow = '0 0 25px 5px #3498db';
@@ -384,7 +420,7 @@ function replayLog(entry) {
     replayInProgress = false;
     currentBoardSize = 0; 
     render();
-  }, 2200);
+  }, 1500);
 }
 
 function render() {
@@ -417,7 +453,6 @@ function render() {
 
   $('roomCodeDisplay').textContent = state.code;
 
-  // Топ-бар: рендерим ники и кнопки кика
   $('topPlayers').innerHTML = state.players.map(p => `
     <div class="player-badge ${p.id===state.turnId?'turn':''} ${p.id===state.myId?'me':''}">
       <span>${p.name}</span>
@@ -472,9 +507,30 @@ function toggleMode(m) {
 function renderBoard(isMyTurn) {
   const n = state.boardSize;
   const container = $('boardContainer');
-  const cellW = 80, cellH = 110, gap = 4;
+  
+  // Рассчитываем размер поля под экран
+  const availWidth = window.innerWidth - 260 - 280 - 100; // минус сайдабары и отступы
+  const availHeight = window.innerHeight - 100; // минус топ-бар и отступы
+  const gap = 4;
+  
+  let cellW = Math.floor((availWidth - (n - 1) * gap) / n);
+  let cellH = Math.floor(cellW * 1.4);
+  
+  if (cellH * n > availHeight) {
+    cellH = Math.floor((availHeight - (n - 1) * gap) / n);
+    cellW = Math.floor(cellH / 1.4);
+  }
+  
+  // Ограничиваем максимальный размер, чтобы не было слишком огромным
+  cellW = Math.min(cellW, 110);
+  cellH = Math.min(cellH, 150);
+
   const boardW = n * cellW + (n - 1) * gap;
   const boardH = n * cellH + (n - 1) * gap;
+
+  // Сохраняем в css переменные для реплея
+  document.documentElement.style.setProperty('--cellW', cellW);
+  document.documentElement.style.setProperty('--cellH', cellH);
 
   if (currentBoardSize !== n || container.innerHTML === '') {
     currentBoardSize = n;
@@ -488,15 +544,32 @@ function renderBoard(isMyTurn) {
     cardsLayer.style.width = boardW + 'px'; cardsLayer.style.height = boardH + 'px';
     container.appendChild(cardsLayer);
 
+    // Стрелки перевернуты!
     for (let i = 0; i < n; i++) {
-      let aTop = createArrow('▼', 'col', i, -1, isMyTurn);
-      aTop.style.left = (i * (cellW + gap) + cellW/2 - 10) + 'px'; aTop.style.top = '-30px'; cardsLayer.appendChild(aTop);
-      let aBot = createArrow('▲', 'col', i, 1, isMyTurn);
-      aBot.style.left = (i * (cellW + gap) + cellW/2 - 10) + 'px'; aBot.style.top = (boardH + 10) + 'px'; cardsLayer.appendChild(aBot);
-      let aLeft = createArrow('▶', 'row', i, -1, isMyTurn);
-      aLeft.style.left = '-30px'; aLeft.style.top = (i * (cellH + gap) + cellH/2 - 10) + 'px'; cardsLayer.appendChild(aLeft);
-      let aRight = createArrow('◀', 'row', i, 1, isMyTurn);
-      aRight.style.left = (boardW + 10) + 'px'; aRight.style.top = (i * (cellH + gap) + cellH/2 - 10) + 'px'; cardsLayer.appendChild(aRight);
+      // Верхняя: указывает ВВЕРХ (▲). dir = -1 (двигает вверх)
+      let aTop = createArrow('▲', 'col', i, -1, isMyTurn);
+      aTop.style.left = (i * (cellW + gap) + cellW/2 - 12) + 'px'; aTop.style.top = '-35px'; cardsLayer.appendChild(aTop);
+      
+      // Нижняя: указывает ВНИЗ (▼). dir = 1 (двигает вниз)
+      let aBot = createArrow('▼', 'col', i, 1, isMyTurn);
+      aBot.style.left = (i * (cellW + gap) + cellW/2 - 12) + 'px'; aBot.style.top = (boardH + 10) + 'px'; cardsLayer.appendChild(aBot);
+      
+      // Левая: указывает ВЛЕВО (◀). dir = -1 (двигает влево)
+      let aLeft = createArrow('◀', 'row', i, -1, isMyTurn);
+      aLeft.style.left = '-35px'; aLeft.style.top = (i * (cellH + gap) + cellH/2 - 12) + 'px'; cardsLayer.appendChild(aLeft);
+      
+      // Правая: указывает ВПРАВО (▶). dir = 1 (двигает вправо)
+      let aRight = createArrow('▶', 'row', i, 1, isMyTurn);
+      aRight.style.left = (boardW + 10) + 'px'; aRight.style.top = (i * (cellH + gap) + cellH/2 - 12) + 'px'; cardsLayer.appendChild(aRight);
+    }
+  } else {
+    // Обновляем размеры, если изменился экран
+    container.style.width = (boardW + 60) + 'px'; 
+    container.style.height = (boardH + 60) + 'px';
+    const layer = container.querySelector('.cards-layer');
+    if (layer) {
+      layer.style.width = boardW + 'px';
+      layer.style.height = boardH + 'px';
     }
   }
 
@@ -519,11 +592,13 @@ function renderBoard(isMyTurn) {
       el.className = 'cell';
       el.style.width = cellW + 'px'; el.style.height = cellH + 'px';
       const ch = CHARACTERS[chIdx];
-      el.innerHTML = `<img src="${ch.img}" style="height:${cellH-25}px;"><div class="name" style="font-size:10px;">${ch.name}</div>`;
+      el.innerHTML = `<img src="${ch.img}" style="height:${cellH-25}px;"><div class="name" style="font-size:${cellW < 90 ? 10 : 12}px;">${ch.name}</div>`;
       el.style.transform = `translate(${targetX}px, ${targetY}px)`;
       container.querySelector('.cards-layer').appendChild(el);
       boardDOM[chIdx] = el;
     } else {
+      el.style.transition = 'transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1)'; // Ускоренная анимация
+      el.style.width = cellW + 'px'; el.style.height = cellH + 'px';
       el.style.transform = `translate(${targetX}px, ${targetY}px)`;
       el.style.setProperty('--tx', targetX + 'px'); el.style.setProperty('--ty', targetY + 'px');
     }
@@ -573,6 +648,10 @@ window.addEventListener('load', () => {
     $('inputCode').value = roomCode.toUpperCase();
     socket.emit('joinRoom', { code: roomCode.toUpperCase(), name: myName, playerId: myId });
   }
+});
+
+window.addEventListener('resize', () => {
+  if(state) { currentBoardSize = 0; render(); }
 });
 </script>
 </body>
