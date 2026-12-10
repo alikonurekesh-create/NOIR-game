@@ -6,7 +6,6 @@
 <title>НОАР — Шпионские игры</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* ===== ТЕМЫ ===== */
 :root {
   --bg: #0f1115; --panel: #1a1e24; --text: #e0e0e0; --text-muted: #8892a0;
   --accent: #d4af37; --border: #2c353f; --wood: #6b4c3a; --wood-dark: #4a3224;
@@ -27,8 +26,8 @@ input:focus { outline: none; border-color: var(--accent); }
 .btn.primary { background: var(--accent); color: #111; border: none; font-weight: 700; }
 .btn.primary:hover:not(:disabled) { background: #e5c05a; color: #000; }
 .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn.danger { background: var(--red); color: white; border: none; }
 
-/* ===== ГЛАВНЫЙ ЭКРАН ===== */
 #mainMenu { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; height: 100dvh; background: repeating-linear-gradient(45deg, #111 0, #111 2px, #15171c 2px, #15171c 10px); padding-top: 8vh; overflow-y: auto; }
 .mm-header { text-align: center; margin-bottom: 30px; padding: 0 20px;}
 .mm-brand { color: var(--text-muted); font-size: 14px; letter-spacing: 6px; text-transform: uppercase; margin-bottom: 10px; font-weight: 600; display: inline-block; border-bottom: 1px solid var(--border); padding-bottom: 5px; }
@@ -45,7 +44,6 @@ input:focus { outline: none; border-color: var(--accent); }
 .mm-rules h3 { color: var(--text); font-size: 22px; margin-bottom: 10px; }
 .mm-rules a { color: var(--accent); text-decoration: underline; cursor: pointer; }
 
-/* ===== ИГРОВОЙ ЭКРАН ===== */
 #gameScreen { display: flex; flex-direction: column; height: 100dvh; background: #0a0b0e; }
 .top-bar { height: 60px; background: var(--panel); border-bottom: 1px solid var(--border); display: flex; align-items: center; padding: 0 20px; gap: 10px; overflow-x: auto; flex-shrink: 0; }
 .player-badge { display: flex; align-items: center; gap: 8px; background: rgba(0,0,0,0.3); padding: 6px 12px; border-radius: 20px; border: 1px solid var(--border); font-size: 14px; white-space: nowrap; }
@@ -65,13 +63,7 @@ input:focus { outline: none; border-color: var(--accent); }
 
 .board-area { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; background: radial-gradient(circle, #1c2128 0%, #0a0b0e 100%); overflow: hidden; }
 .action-bar { display: flex; gap: 15px; margin-bottom: 20px; z-index: 10; padding: 0 10px; }
-/* Стилистика кнопок Meme Police */
-.btn.action { 
-  font-size: 15px; padding: 12px 30px; border-radius: 8px; 
-  background: var(--btn-bg); border: 2px solid #444; color: var(--text);
-  font-family: 'Cormorant Garamond', serif; font-weight: 700; text-transform: uppercase;
-  box-shadow: 0 4px 0 #111; transition: 0.1s; letter-spacing: 1px;
-}
+.btn.action { font-size: 15px; padding: 12px 30px; border-radius: 8px; background: var(--btn-bg); border: 2px solid #444; color: var(--text); font-family: 'Cormorant Garamond', serif; font-weight: 700; text-transform: uppercase; box-shadow: 0 4px 0 #111; transition: 0.1s; letter-spacing: 1px; }
 .btn.action:active { transform: translateY(4px); box-shadow: none; }
 .btn.action.active { background: var(--accent); color: #111; border-color: #fff; box-shadow: 0 4px 0 #8a6d22; }
 
@@ -104,7 +96,6 @@ input:focus { outline: none; border-color: var(--accent); }
 .settings-btn { position: absolute; bottom: 20px; right: 20px; width: 44px; height: 44px; background: #111; border: 1px solid var(--border); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 22px; transition: 0.3s; color: var(--text-muted); z-index: 10; }
 .settings-btn:hover { transform: rotate(90deg); border-color: var(--accent); color: var(--accent); }
 
-/* ===== МОДАЛКИ ===== */
 .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.85); display: flex; align-items: center; justify-content: center; z-index: 100; backdrop-filter: blur(5px); padding: 20px; }
 .modal-content { background: var(--panel); padding: 30px; border-radius: 12px; width: 100%; max-width: 400px; border: 1px solid var(--border); display: flex; flex-direction: column; gap: 15px; max-height: 90dvh; overflow-y: auto; }
 .modal-content h3 { color: var(--accent); text-align: center; margin-bottom: 10px; font-size: 26px; }
@@ -112,12 +103,10 @@ input:focus { outline: none; border-color: var(--accent); }
 .setting-row:last-child { border-bottom: none; }
 .setting-row select { background: var(--bg); color: var(--text); border: 1px solid var(--border); padding: 8px; border-radius: 4px; }
 
-/* Снимок доски в логе */
 .snapshot-board { display: grid; gap: 2px; justify-content: center; margin: 10px 0; }
 .snapshot-cell { width: 40px; height: 50px; background: var(--card-bg); border: 1px solid var(--wood-dark); border-radius: 2px; display: flex; align-items: center; justify-content: center; font-size: 8px; color: var(--card-text); overflow: hidden; text-align: center;}
 .snapshot-cell img { width: 100%; height: 100%; object-fit: cover; filter: sepia(0.8); }
 
-/* ===== ЛОББИ ===== */
 #lobbyWaitScreen { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100dvh; background: var(--bg); padding: 20px; }
 .lobby-box { background: var(--panel); border: 1px solid var(--border); padding: 40px 20px; border-radius: 12px; text-align: center; max-width: 500px; width: 100%; box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
 .copy-box { background: rgba(0,0,0,0.3); border: 1px dashed var(--border); padding: 15px; border-radius: 8px; display: flex; align-items: center; justify-content: space-between; margin: 20px 0; }
@@ -126,7 +115,6 @@ input:focus { outline: none; border-color: var(--accent); }
 .lobby-players { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 20px 0; }
 .player-chip { background: var(--card-bg); color: var(--card-text); padding: 8px 16px; border-radius: 20px; font-weight: 600; border: 2px solid var(--wood-dark); display: flex; align-items: center; gap: 8px;}
 
-/* ===== АДАПТИВ ПОД ТЕЛЕФОНЫ ===== */
 @media (max-width: 900px) {
   .main-area { flex-direction: column; overflow-y: auto; }
   .sidebar-left { width: 100%; order: 3; border-right: none; border-top: 1px solid var(--border); max-height: 250px; }
@@ -143,13 +131,13 @@ input:focus { outline: none; border-color: var(--accent); }
 </head>
 <body>
 
-<!-- Звуки (Base64 / CDN) -->
+<!-- Звуки и Музыка -->
+<audio id="bgm" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_24706b033f.mp3?filename=jazz-noir-110145.mp3" loop></audio>
 <audio id="sfxClick" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3" preload="auto"></audio>
 <audio id="sfxShift" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3" preload="auto"></audio>
 <audio id="sfxCatch" src="https://assets.mixkit.co/active_storage/sfx/2620/2620-preview.mp3" preload="auto"></audio>
 <audio id="sfxInterrogate" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3" preload="auto"></audio>
 
-<!-- ГЛАВНЫЙ ЭКРАН -->
 <div id="mainMenu">
   <div class="mm-header">
     <div class="mm-brand">AKOLE games</div>
@@ -178,7 +166,6 @@ input:focus { outline: none; border-color: var(--accent); }
   </div>
 </div>
 
-<!-- ЭКРАН ОЖИДАНИЯ -->
 <div id="lobbyWaitScreen" hidden>
   <div class="lobby-box">
     <h2 style="color:var(--accent); font-size: 32px;">Зал ожидания</h2>
@@ -190,11 +177,11 @@ input:focus { outline: none; border-color: var(--accent); }
     <div class="lobby-players" id="lobbyPlayers"></div>
     <button class="btn primary" id="btnStart" onclick="sendAction({type:'startGame'})" style="width: 100%; padding: 15px; font-size: 18px; margin-top: 10px;">Начать игру</button>
     <button class="btn" id="btnWait" hidden style="width: 100%; margin-top: 10px;" disabled>Ожидание хоста...</button>
+    <button class="btn danger" style="width: 100%; margin-top: 10px;" onclick="leaveRoom()">Выйти в меню</button>
     <p style="color:var(--text-muted); font-size:12px; margin-top:15px;" id="lobbyHint"></p>
   </div>
 </div>
 
-<!-- ИГРОВОЙ ЭКРАН -->
 <div id="gameScreen" hidden>
   <div class="top-bar" id="topPlayers"></div>
   <div class="main-area">
@@ -223,7 +210,6 @@ input:focus { outline: none; border-color: var(--accent); }
   </div>
 </div>
 
-<!-- МОДАЛКА НАСТРОЕК -->
 <div class="modal" id="modalSettings" hidden>
   <div class="modal-content">
     <h3>Настройки</h3>
@@ -251,11 +237,11 @@ input:focus { outline: none; border-color: var(--accent); }
       <span>Рестарт игры</span>
       <button class="btn" style="padding:6px 12px; font-size:12px; background:var(--red); border:none; color:white;" onclick="if(confirm('Начать заново?')) sendAction({type:'startGame'})">Сбросить</button>
     </div>
-    <button class="btn primary" style="margin-top:15px;" onclick="document.getElementById('modalSettings').hidden = true">Закрыть</button>
+    <button class="btn danger" style="margin-top:15px;" onclick="leaveRoom()">Выйти в главное меню</button>
+    <button class="btn primary" style="margin-top:5px;" onclick="document.getElementById('modalSettings').hidden = true">Закрыть</button>
   </div>
 </div>
 
-<!-- МОДАЛКА ПРОСМОТРА ИСТОРИИ -->
 <div class="modal" id="modalSnapshot" hidden>
   <div class="modal-content" style="max-width: 500px;">
     <h3>История хода</h3>
@@ -291,9 +277,19 @@ let myName = localStorage.getItem('noar_name') || '';
 let state = null, mode = null;
 let maxLogId = 0, gotFirstState = false;
 let boardDOM = {}, currentBoardSize = 0;
-let isActionLocked = false; // Защита от спама кликов
+let isActionLocked = false;
 
-// Звуки
+// Фоновая музыка (запуск после первого клика)
+let bgmStarted = false;
+function startBgm() {
+  if (!bgmStarted) {
+    bgmStarted = true;
+    $('bgm').volume = 0.3;
+    $('bgm').play().catch(e => console.log("Audio block", e));
+  }
+}
+document.body.addEventListener('click', startBgm, { once: true });
+
 function playSfx(id) { try { $(id).currentTime = 0; $(id).play(); } catch(e) {} }
 
 socket.on('state', s => {
@@ -301,10 +297,13 @@ socket.on('state', s => {
   localStorage.setItem('noar_room', s.code);
   handleLog();
   render();
-  isActionLocked = false; // Разблокируем после ответа
+  isActionLocked = false; // Сброс блокировки при успешном ходе
 });
 
-socket.on('errorMsg', msg => alert(msg));
+socket.on('errorMsg', msg => {
+  alert(msg);
+  isActionLocked = false; // Сброс блокировки при ошибке
+});
 
 function createRoom() {
   const n = $('inputName').value.trim();
@@ -323,10 +322,22 @@ function joinRoom() {
   socket.emit('joinRoom', { code, name: myName, playerId: myId });
 }
 
+function leaveRoom() {
+  const roomCode = localStorage.getItem('noar_room');
+  if (roomCode) {
+    socket.emit('leaveRoom', { code: roomCode, playerId: myId });
+    localStorage.removeItem('noar_room');
+    window.location.href = window.location.pathname; // Перезагрузка страницы
+  }
+}
+
 function sendAction(msg) {
   if (isActionLocked) return;
-  isActionLocked = true; // Блокируем кнопки пока сервер не ответит
+  isActionLocked = true; 
   socket.emit('action', msg);
+  
+  // Страховка от зависания: если сервер долго не отвечает, разблокируем через 2 сек
+  setTimeout(() => { isActionLocked = false; }, 2000);
 }
 
 function kickPlayer(id) {
@@ -410,7 +421,6 @@ function render() {
     return;
   }
 
-  // Верхняя панель (игроки + кнопка кика для хоста)
   $('topPlayers').innerHTML = state.players.map(p => `
     <div class="player-badge ${p.id===state.turnId?'turn':''} ${p.id===state.myId?'me':''}">
       <span>${p.name}</span>
@@ -419,7 +429,6 @@ function render() {
     </div>
   `).join('');
 
-  // Обновляем настройки в шестеренке
   $('hostModeRow').hidden = !me.isHost;
   $('hostPrivacyRow').hidden = !me.isHost;
   $('hostRestartRow').hidden = !me.isHost;
@@ -468,7 +477,6 @@ function renderBoard(isMyTurn) {
   const n = state.boardSize;
   const container = $('boardContainer');
   
-  // Адаптивный размер для телефонов
   let cellW = 80, cellH = 110, gap = 4;
   if (window.innerWidth < 600) { cellW = 55; cellH = 75; gap = 3; }
   
@@ -561,7 +569,6 @@ window.addEventListener('load', () => {
   const roomCode = urlParams.get('room');
   const savedRoom = localStorage.getItem('noar_room');
   
-  // Автовход, если мы уже были в комнате
   if (savedRoom && myName) {
     $('inputCode').value = savedRoom;
     socket.emit('joinRoom', { code: savedRoom, name: myName, playerId: myId });
@@ -573,7 +580,7 @@ window.addEventListener('load', () => {
 
 window.addEventListener('resize', () => {
   if (state && state.phase !== 'lobby') {
-    currentBoardSize = 0; // Перерисовываем доску под новый размер
+    currentBoardSize = 0;
     render();
   }
 });
