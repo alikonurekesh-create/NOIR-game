@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<title>НОАР — Шпионские игры</title>
+<title>НУАР — Шпионские игры</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -39,7 +39,7 @@ input:focus { outline: none; border-color: var(--accent); }
 .mm-join-row { display: flex; gap: 10px; align-items: center; }
 .mm-join-row input { flex: 1; text-transform: uppercase; text-align: center; letter-spacing: 4px; font-weight: bold; }
 .mm-rules { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 20px; font-size: 14px; line-height: 1.5; color: var(--text-muted); }
-.mm-rules button { color: var(--accent); text-decoration: underline; background: none; border: none; cursor: pointer; font-size: inherit; padding: 0; }
+.mm-rules a { color: var(--accent); text-decoration: underline; cursor: pointer; }
 
 /* Игра */
 #gameScreen { display: flex; flex-direction: column; height: 100vh; background: #0a0b0e; overflow: hidden; }
@@ -59,7 +59,7 @@ input:focus { outline: none; border-color: var(--accent); }
 .log-entry.win { border-left: 4px solid var(--accent); background: #fdf5e6; }
 
 .board-area { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; background: radial-gradient(circle, #1c2128 0%, #0a0b0e 100%); }
-.action-bar { display: flex; gap: 15px; margin-bottom: 25px; z-index: 10; }
+.action-bar { display: flex; gap: 15px; margin-bottom: 20px; z-index: 10; } /* Кнопки над полем */
 .btn.action { font-size: 18px; padding: 15px 40px; border-radius: 8px; background: var(--btn-bg); border: 2px solid #444; color: var(--text); font-family: 'Cormorant Garamond', serif; font-weight: 700; text-transform: uppercase; transition: 0.1s; }
 .btn.action.active { background: var(--accent); color: #111; border-color: #fff; }
 .btn.action:active { transform: translateY(2px); }
@@ -106,18 +106,12 @@ input:focus { outline: none; border-color: var(--accent); }
 .copy-box input { border: none; background: transparent; color: var(--accent); font-weight: bold; font-size: 28px; text-align: center; letter-spacing: 8px; width: 100%;}
 .lobby-players { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 20px 0; }
 .player-chip { background: var(--card-bg); color: var(--card-text); padding: 8px 16px; border-radius: 20px; font-weight: 600; font-size: 15px; border: 1px solid var(--wood-dark); }
-
-/* Стили для правил в HTML */
-.rules-content h4 { color: var(--accent); margin-top: 15px; margin-bottom: 5px; font-size: 18px; }
-.rules-content p { font-size: 14px; line-height: 1.5; color: var(--text-muted); margin: 0 0 10px 0; }
-.rules-content ul { padding-left: 20px; font-size: 14px; color: var(--text-muted); line-height: 1.5; margin-bottom: 10px;}
-.rules-content li { margin-bottom: 5px; }
 </style>
 </head>
 <body>
 
-<!-- Музыка (Take Five с архива) -->
-<audio id="bgm" src="https://ia801504.us.archive.org/25/items/01TakeFive/01%20Take%20Five.mp3" loop></audio>
+<!-- Музыка (Take Five) -->
+<audio id="bgm" src="https://archive.org/download/03%20-%20Take%20Five.mp3" loop></audio>
 <audio id="sfxClick" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3" preload="auto"></audio>
 <audio id="sfxShift" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3" preload="auto"></audio>
 <audio id="sfxCatch" src="https://assets.mixkit.co/active_storage/sfx/2620/2620-preview.mp3" preload="auto"></audio>
@@ -125,12 +119,12 @@ input:focus { outline: none; border-color: var(--accent); }
 <div id="mainMenu">
   <div class="mm-header">
     <div class="mm-brand">AKOLE games</div>
-    <h1 class="mm-title">НОАР</h1>
+    <h1 class="mm-title">НУАР</h1>
     <div class="mm-sub">Шпионские игры</div>
   </div>
   <div class="mm-container">
     <div class="mm-game-card">
-      <h2>НОАР</h2>
+      <h2>НУАР</h2>
       <div style="display: flex; gap: 10px; flex-direction: column;">
         <input type="text" id="inputName" placeholder="Ваше имя" maxlength="16">
         <button class="btn primary" onclick="createRoom()">Создать игру</button>
@@ -143,7 +137,7 @@ input:focus { outline: none; border-color: var(--accent); }
     <div class="mm-rules">
       <h3>Как играть</h3>
       <p>Все игроки — шпионы. Каждый тайно является одним из персонажей на поле.</p>
-      <p style="margin-top:10px;"><button onclick="document.getElementById('modalRules').hidden = false">📖 Открыть полные правила</button></p>
+      <p style="margin-top:10px;"><a href="/rules.pdf" target="_blank">📖 Открыть полные правила (PDF)</a></p>
     </div>
   </div>
 </div>
@@ -171,12 +165,13 @@ input:focus { outline: none; border-color: var(--accent); }
       <div class="log-list" id="logList"></div>
     </div>
     <div class="board-area">
-      <div class="board-wrapper" id="boardWrapper">
-        <div class="board-container" id="boardContainer"></div>
-      </div>
+      <!-- Кнопки теперь над полем -->
       <div class="action-bar">
         <button class="btn action" id="btnCatch" onclick="toggleMode('catch')">🎯 Поймать</button>
         <button class="btn action" id="btnInt" onclick="toggleMode('interrogate')">🔍 Допрос</button>
+      </div>
+      <div class="board-wrapper" id="boardWrapper">
+        <div class="board-container" id="boardContainer"></div>
       </div>
     </div>
     <div class="sidebar-right">
@@ -228,30 +223,6 @@ input:focus { outline: none; border-color: var(--accent); }
     
     <button class="btn danger" style="margin-top:15px;" onclick="leaveRoom()">Выйти в меню</button>
     <button class="btn primary" style="margin-top:5px;" onclick="document.getElementById('modalSettings').hidden = true">Закрыть</button>
-  </div>
-</div>
-
-<!-- МОДАЛКА ПРАВИЛ -->
-<div class="modal" id="modalRules" hidden>
-  <div class="modal-content" style="max-width: 700px;">
-    <h3>Правила НОАР</h3>
-    <div class="rules-content">
-      <p>Все игроки — шпионы. Каждый тайно является одним из персонажей на поле. Ваша задача — вычислить и «убить» чужих шпионов раньше, чем убьют вас.</p>
-      
-      <h4>Поле</h4>
-      <p>5×5 на 3–4 игроков, 6×6 на 5–6, 7×7 на 7–9. Победа — 3 трофея (3–4 игрока) или 4 трофея (5+).</p>
-
-      <h4>Ход игрока (только ОДНО действие за ход)</h4>
-      <ul>
-        <li><b>Сдвиг.</b> Выберите любой ряд или столбец и сдвиньте все карты на 1 клетку. Вышедшая карта возвращается с противоположной стороны. <i>Нельзя сразу отменять сдвиг предыдущего игрока (тот же ряд в обратную сторону).</i></li>
-        <li><b>Поймать.</b> Укажите персонажа на соседней с вами клетке (по вертикали, горизонтали или диагонали). Если это персонаж другого игрока — он пойман: забираете его как трофей, а он берёт новую тайную личность.</li>
-        <li><b>Допрос.</b> Укажите персонажа рядом с вами (или себя). Все игроки, чьи персонажи стоят рядом с целью (включая владельца личности), поднимают руку. Так вы собираете информацию.</li>
-      </ul>
-
-      <h4>Совет</h4>
-      <p>Внимание, логика и память — три компонента успеха. Следите, кто поднимает руку, кто как двигает поле и кого пытается поймать.</p>
-    </div>
-    <button class="btn primary" style="margin-top:15px;" onclick="document.getElementById('modalRules').hidden = true">Понятно</button>
   </div>
 </div>
 
@@ -340,7 +311,7 @@ function leaveRoom() {
 }
 
 function sendAction(msg) { 
-  if (isActionLocked) return; // Жесткая блокировка кликов
+  if (isActionLocked) return;
   isActionLocked = true;
   socket.emit('action', msg); 
 }
@@ -366,9 +337,8 @@ function replayLog(entry) {
   replayInProgress = true;
   
   const n = state.boardSize;
-  let cellW = 80, cellH = 110, gap = 4; // Берем стандартные размеры
+  let cellW = 80, cellH = 110, gap = 4;
 
-  // 1. Мгновенно ставим карты в позицию "ДО"
   for (let i = 0; i < n * n; i++) {
     const chIdx = entry.prevBoard[i];
     const row = Math.floor(i / n), col = i % n;
@@ -380,7 +350,6 @@ function replayLog(entry) {
     }
   }
 
-  // 2. Через 500мс плавно двигаем в позицию "ПОСЛЕ"
   setTimeout(() => {
     for (let i = 0; i < n * n; i++) {
       const chIdx = entry.currBoard[i];
@@ -397,7 +366,6 @@ function replayLog(entry) {
     }
   }, 500);
 
-  // 3. Возвращаем актуальный рендер
   setTimeout(() => {
     replayInProgress = false;
     currentBoardSize = 0; 
