@@ -6,23 +6,22 @@
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #0a0b10; --panel: rgba(20, 25, 35, 0.85); --text: #e0e0e0; --text-muted: #8892a0;
+  --bg: #0a0b10; --panel: rgba(20, 25, 35, 0.9); --text: #e0e0e0; --text-muted: #8892a0;
   --accent: #e5c05a; --border: #334155; --wood: #4a3b32; --wood-dark: #2e241e;
   --card-bg: #e8d5b5; --card-text: #1a1512; --red: #e74c3c; --blue: #3498db; --btn-bg: #1e293b;
 }
 body.light-theme {
-  --bg: #f0f0f0; --panel: rgba(255, 255, 255, 0.9); --text: #222; --text-muted: #666;
+  --bg: #f0f0f0; --panel: rgba(255, 255, 255, 0.95); --text: #222; --text-muted: #666;
   --border: #ccc; --wood: #d4a373; --wood-dark: #b07d4b; --btn-bg: #e2e8f0;
 }
 * { box-sizing: border-box; }
 body { margin: 0; height: 100vh; color: var(--text); font-family: 'Inter', sans-serif; overflow: hidden; display: flex; flex-direction: column; }
 
-/* ===== ГЛАВНЫЙ ЭКРАН (ВЕРТИКАЛЬНЫЙ, КАК MEME POLICE) ===== */
+/* ===== ГЛАВНЫЙ ЭКРАН (ВЕРТИКАЛЬНЫЙ) ===== */
 #mainMenu { 
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   height: 100vh; 
-  background: linear-gradient(rgba(10, 11, 16, 0.6), rgba(10, 11, 16, 0.9)), url('https://image.tmdb.org/t/p/original/9p1Y0f1y0w4u4o4w4o4w4o4w4o4.jpg') center/cover no-repeat;
-  /* Примечание: это примерная ссылка на кадр из фильма. Если она не загрузится, замени на свою. */
+  background: linear-gradient(rgba(10, 11, 16, 0.7), rgba(10, 11, 16, 0.95)), url('https://images.unsplash.com/photo-1478720568477-152d9b164e26?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;
 }
 .mm-header { text-align: center; margin-bottom: 40px; }
 .mm-brand { font-family: 'Cinzel', serif; color: var(--accent); font-size: 22px; letter-spacing: 8px; text-shadow: 0 0 15px rgba(229, 192, 90, 0.6); }
@@ -45,15 +44,14 @@ body { margin: 0; height: 100vh; color: var(--text); font-family: 'Inter', sans-
 .mm-actions input:focus { outline: none; border-color: var(--accent); }
 .mm-actions .row { display: flex; gap: 10px; }
 
-/* ===== ИГРОВОЙ ЭКРАН (РАЗМЫТЫЙ НУАРНЫЙ ФОН) ===== */
+/* ===== ИГРОВОЙ ЭКРАН (РАЗМЫТЫЙ ФОН) ===== */
 #gameScreen { 
-  display: flex; flex-direction: column; height: 100vh; overflow: hidden; 
-  background: linear-gradient(rgba(10, 11, 16, 0.7), rgba(10, 11, 16, 0.9)), url('https://image.tmdb.org/t/p/original/9p1Y0f1y0w4u4o4w4o4w4o4w4o4.jpg') center/cover no-repeat;
-  /* Размытие применяется к псевдоэлементу, чтобы не размывать интерфейс */
+  display: flex; flex-direction: column; height: 100vh; overflow: hidden; position: relative;
 }
 #gameScreen::before {
   content: ''; position: absolute; inset: 0; 
-  background: inherit; filter: blur(8px); z-index: -1;
+  background: linear-gradient(rgba(10, 11, 16, 0.8), rgba(10, 11, 16, 0.95)), url('https://images.unsplash.com/photo-1478720568477-152d9b164e26?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;
+  filter: blur(8px); z-index: -1; transform: scale(1.05);
 }
 .top-bar { height: 60px; background: rgba(15, 20, 28, 0.9); border-bottom: 1px solid var(--border); display: flex; align-items: center; padding: 0 20px; gap: 10px; flex-shrink: 0; backdrop-filter: blur(10px); }
 .player-badge { display: flex; align-items: center; gap: 8px; background: rgba(0,0,0,0.5); padding: 6px 12px; border-radius: 20px; border: 1px solid var(--border); font-size: 14px; }
@@ -113,14 +111,14 @@ body { margin: 0; height: 100vh; color: var(--text); font-family: 'Inter', sans-
 .settings-btn:hover { transform: rotate(90deg); border-color: var(--accent); color: var(--accent); }
 
 /* Лобби */
-#lobbyWaitScreen { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; padding: 20px; background: linear-gradient(rgba(10, 11, 16, 0.8), rgba(10, 11, 16, 0.95)), url('https://image.tmdb.org/t/p/original/9p1Y0f1y0w4u4o4w4o4w4o4w4o4.jpg') center/cover no-repeat; }
+#lobbyWaitScreen { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; padding: 20px; background: linear-gradient(rgba(10, 11, 16, 0.8), rgba(10, 11, 16, 0.95)), url('https://images.unsplash.com/photo-1478720568477-152d9b164e26?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat; }
 .lobby-box { background: var(--panel); border: 1px solid var(--border); padding: 40px; border-radius: 12px; text-align: center; max-width: 500px; width: 100%; backdrop-filter: blur(15px); box-shadow: 0 20px 50px rgba(0,0,0,0.8); }
 .copy-box { background: rgba(0,0,0,0.5); border: 1px dashed var(--border); padding: 15px; border-radius: 6px; display: flex; align-items: center; justify-content: center; margin: 20px 0; }
 .copy-box input { border: none; background: transparent; color: var(--accent); font-weight: bold; font-size: 28px; text-align: center; letter-spacing: 8px; width: 100%;}
 .lobby-players { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 20px 0; }
 .player-chip { background: var(--card-bg); color: var(--card-text); padding: 8px 16px; border-radius: 20px; font-weight: 600; font-size: 15px; border: 1px solid var(--wood-dark); display: flex; align-items: center; gap: 10px;}
 
-/* Модалки и кнопки */
+/* Модалки */
 .btn { background: var(--btn-bg); border: 1px solid var(--border); color: var(--text); padding: 12px 20px; border-radius: 6px; cursor: pointer; font-weight: 600; transition: 0.2s; font-family: inherit; font-size: 15px; text-align: center; display: inline-block;}
 .btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); box-shadow: 0 0 10px rgba(229, 192, 90, 0.2); }
 .btn.primary { background: var(--accent); color: #111; border: none; font-weight: 700; }
@@ -142,7 +140,6 @@ body { margin: 0; height: 100vh; color: var(--text); font-family: 'Inter', sans-
 <audio id="sfxShift" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3" preload="auto"></audio>
 <audio id="sfxCatch" src="https://assets.mixkit.co/active_storage/sfx/2620/2620-preview.mp3" preload="auto"></audio>
 
-<!-- ГЛАВНЫЙ ЭКРАН -->
 <div id="mainMenu">
   <div class="mm-header">
     <div class="mm-brand">AKOLE GAMES</div>
@@ -171,7 +168,6 @@ body { margin: 0; height: 100vh; color: var(--text); font-family: 'Inter', sans-
   </div>
 </div>
 
-<!-- ЭКРАН ОЖИДАНИЯ -->
 <div id="lobbyWaitScreen" hidden>
   <div class="lobby-box">
     <h2 style="color:var(--accent); font-size: 28px;">Зал ожидания</h2>
@@ -181,11 +177,10 @@ body { margin: 0; height: 100vh; color: var(--text); font-family: 'Inter', sans-
     <div class="lobby-players" id="lobbyPlayers"></div>
     <button class="btn primary" id="btnStart" onclick="sendAction({type:'startGame'})" style="width: 100%; padding: 15px; font-size: 18px;">Начать игру</button>
     <button class="btn" id="btnWait" hidden style="width: 100%; padding: 15px; font-size: 18px;" disabled>Ожидание хоста...</button>
-    <button class="btn danger" style="width: 100%; margin-top: 10px;" onclick="leaveRoom()">Выйти</button>
+    <button class="btn danger" style="width: 100%; margin-top: 10px;" onclick="forceLeave()">Выйти</button>
   </div>
 </div>
 
-<!-- ИГРОВОЙ ЭКРАН -->
 <div id="gameScreen" hidden>
   <div class="top-bar">
     <div id="topPlayers" style="display:flex; gap:10px;"></div>
@@ -221,7 +216,6 @@ body { margin: 0; height: 100vh; color: var(--text); font-family: 'Inter', sans-
   </div>
 </div>
 
-<!-- МОДАЛКА НАСТРОЕК -->
 <div class="modal" id="modalSettings" hidden>
   <div class="modal-content">
     <h3>Настройки</h3>
@@ -253,7 +247,9 @@ body { margin: 0; height: 100vh; color: var(--text); font-family: 'Inter', sans-
       <span>Рестарт игры</span>
       <button class="btn" style="padding:4px 8px; font-size:12px; background:var(--red); border:none; color:white;" onclick="if(confirm('Начать заново?')) sendAction({type:'startGame'})">Сбросить</button>
     </div>
-    <button class="btn danger" style="margin-top:15px;" onclick="leaveRoom()">Выйти в меню</button>
+    
+    <!-- Кнопка для экстренного выхода -->
+    <button class="btn danger" style="margin-top:15px;" onclick="forceLeave()">Выйти в меню</button>
     <button class="btn primary" style="margin-top:5px;" onclick="document.getElementById('modalSettings').hidden = true">Закрыть</button>
   </div>
 </div>
@@ -291,6 +287,12 @@ function updateVol() {
 }
 function playSfx(id) { try { $(id).currentTime = 0; $(id).play(); } catch(e) {} }
 
+// Функция для экстренного выхода в меню (перезагружает страницу)
+function forceLeave() {
+  localStorage.removeItem('noar_room');
+  window.location.href = window.location.pathname;
+}
+
 socket.on('state', s => {
   isAutoJoining = false;
   state = s;
@@ -304,8 +306,7 @@ socket.on('state', s => {
 
 socket.on('errorMsg', msg => {
   if (isAutoJoining) {
-    localStorage.removeItem('noar_room');
-    window.location.href = window.location.pathname;
+    forceLeave();
   } else { 
     alert(msg); 
     render();
@@ -327,16 +328,7 @@ function joinRoom() {
   socket.emit('joinRoom', { code, name: myName, playerId: myId });
 }
 
-function leaveRoom() {
-  const roomCode = localStorage.getItem('noar_room');
-  if (roomCode) socket.emit('leaveRoom', { code: roomCode, playerId: myId });
-  localStorage.removeItem('noar_room');
-  window.location.href = window.location.pathname;
-}
-
-function sendAction(msg) { 
-  socket.emit('action', msg); 
-}
+function sendAction(msg) { socket.emit('action', msg); }
 
 function kickPlayer(id) {
   if(confirm('Выгнать игрока?')) sendAction({type:'kick', playerId: id});
@@ -402,7 +394,14 @@ function replayLog(entry) {
 }
 
 function render() {
-  if(!state || replayInProgress) return;
+  if(!state) {
+    // Если стейта нет, всегда показываем главное меню
+    $('lobbyWaitScreen').hidden = true;
+    $('gameScreen').hidden = true;
+    $('mainMenu').hidden = false;
+    return;
+  }
+  
   const me = state.players.find(p => p.id === state.myId);
   if(!me) return;
 
