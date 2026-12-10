@@ -2,10 +2,26 @@ const express = require('express');
 const http = require('http');
 const { Server } = require('socket.io');
 const path = require('path');
+const fs = require('fs');
 
 const app = express();
 const server = http.createServer(app);
 const io = new Server(server);
+
+// --- ИСПРАВЛЕНИЕ ДЛЯ PDF ---
+// Принудительно открываем PDF в браузере, а не скачиваем
+app.get('/rules.pdf', (req, res) => {
+  const filePath = path.join(__dirname, 'public', 'rules.pdf');
+  if (fs.existsSync(filePath)) {
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('Content-Disposition', 'inline; filename="rules.pdf"');
+    const stream = fs.createReadStream(filePath);
+    stream.pipe(res);
+  } else {
+    res.status(404).send('Файл правил не найден. Загрузите rules.pdf в папку public.');
+  }
+});
+// --------------------------
 
 app.use(express.static(path.join(__dirname, 'public')));
 
@@ -195,7 +211,7 @@ io.on('connection', socket => {
         return isAdjacent(r.board.indexOf(pl.charIndex), cell, n);
       });
       
-      const hl = [cell]; // Визуально выделяем допрошенную карту
+      const hl = [cell];
       log(r, `🔍 ${player.name} допрашивает «${CHARACTERS[ch].name}». Руки: ${hands.map(h=>h.name).join(', ') || 'никто'}`, 'interrogate', { prevBoard, currBoard: [...r.board], highlightCells: hl });
       endTurn(r); return broadcast(r);
     }
