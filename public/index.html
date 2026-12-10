@@ -28,18 +28,18 @@ input:focus { outline: none; border-color: var(--accent); }
 .btn.danger { background: var(--red); color: white; border: none; }
 
 /* Меню */
-#mainMenu { display: flex; flex-direction: column; align-items: center; height: 100vh; background: repeating-linear-gradient(45deg, #111 0, #111 2px, #15171c 2px, #15171c 10px); padding-top: 8vh; overflow-y: auto; }
-.mm-header { text-align: center; margin-bottom: 30px; }
+#mainMenu { display: flex; flex-direction: column; align-items: center; height: 100vh; background: repeating-linear-gradient(45deg, #111 0, #111 2px, #15171c 2px, #15171c 10px); padding-top: 5vh; overflow-y: auto; }
+.mm-header { text-align: center; margin-bottom: 20px; }
 .mm-brand { color: var(--text-muted); font-size: 14px; letter-spacing: 6px; text-transform: uppercase; margin-bottom: 10px; font-weight: 600; }
 .mm-title { font-size: 64px; color: var(--accent); text-shadow: 0 0 20px rgba(212,175,55,0.3); margin-bottom: 5px; letter-spacing: 6px; line-height: 1; }
 .mm-sub { color: var(--text-muted); font-size: 14px; letter-spacing: 3px; text-transform: uppercase; }
-.mm-container { width: 100%; max-width: 600px; display: flex; flex-direction: column; gap: 20px; }
+.mm-container { width: 100%; max-width: 600px; display: flex; flex-direction: column; gap: 20px; padding-bottom: 50px;}
 .mm-game-card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 30px; display: flex; flex-direction: column; gap: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
 .mm-game-card h2 { color: var(--accent); font-size: 28px; }
 .mm-join-row { display: flex; gap: 10px; align-items: center; }
 .mm-join-row input { flex: 1; text-transform: uppercase; text-align: center; letter-spacing: 4px; font-weight: bold; }
 .mm-rules { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 20px; font-size: 14px; line-height: 1.5; color: var(--text-muted); }
-.mm-rules button { color: var(--accent); text-decoration: underline; background: none; border: none; cursor: pointer; font-size: inherit; padding: 0; }
+.mm-rules a { color: var(--accent); text-decoration: underline; cursor: pointer; }
 
 /* Игра */
 #gameScreen { display: flex; flex-direction: column; height: 100vh; background: #0a0b0e; overflow: hidden; }
@@ -47,6 +47,7 @@ input:focus { outline: none; border-color: var(--accent); }
 .player-badge { display: flex; align-items: center; gap: 8px; background: rgba(0,0,0,0.3); padding: 6px 12px; border-radius: 20px; border: 1px solid var(--border); font-size: 14px; }
 .player-badge.turn { border-color: var(--accent); color: var(--accent); font-weight: bold;}
 .player-badge.me { background: #222; }
+.kick-btn { background: var(--red); color: white; border: none; border-radius: 50%; width: 20px; height: 20px; font-size: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; margin-left: 5px; }
 
 .main-area { display: flex; flex: 1; overflow: hidden; }
 .sidebar-left { width: 320px; background: var(--panel); border-right: 1px solid var(--border); display: flex; flex-direction: column; flex-shrink: 0; }
@@ -59,7 +60,7 @@ input:focus { outline: none; border-color: var(--accent); }
 .log-entry.win { border-left: 4px solid var(--accent); background: #fdf5e6; }
 
 .board-area { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; background: radial-gradient(circle, #1c2128 0%, #0a0b0e 100%); }
-.action-bar { display: flex; gap: 15px; margin-bottom: 20px; z-index: 10; } /* Кнопки над полем */
+.action-bar { display: flex; gap: 15px; margin-bottom: 20px; z-index: 10; }
 .btn.action { font-size: 18px; padding: 15px 40px; border-radius: 8px; background: var(--btn-bg); border: 2px solid #444; color: var(--text); font-family: 'Cormorant Garamond', serif; font-weight: 700; text-transform: uppercase; transition: 0.1s; }
 .btn.action.active { background: var(--accent); color: #111; border-color: #fff; }
 .btn.action:active { transform: translateY(2px); }
@@ -80,7 +81,7 @@ input:focus { outline: none; border-color: var(--accent); }
 .arrow:hover { background: var(--accent); color: #000; }
 .arrow:disabled { opacity: 0.2; cursor: not-allowed; }
 
-.sidebar-right { width: 300px; background: var(--panel); border-left: 1px solid var(--border); display: flex; flex-direction: column; padding: 20px; gap: 20px; flex-shrink: 0;}
+.sidebar-right { width: 300px; background: var(--panel); border-left: 1px solid var(--border); display: flex; flex-direction: column; padding: 20px; gap: 20px; flex-shrink: 0; position: relative;}
 .turn-indicator { background: rgba(212,175,55,0.1); border: 1px solid var(--accent); border-radius: 6px; padding: 12px; text-align: center; font-family: 'Cormorant Garamond', serif; font-size: 20px; color: var(--accent); }
 .turn-indicator.me { background: var(--accent); color: #111; font-weight: 700; }
 .my-card-box { text-align: center; }
@@ -88,6 +89,14 @@ input:focus { outline: none; border-color: var(--accent); }
 .my-card { width: 100%; max-width: 180px; margin: 0 auto; background: var(--card-bg); border: 2px solid var(--wood-dark); border-radius: 6px; padding: 10px; box-shadow: 0 10px 20px rgba(0,0,0,0.5); }
 .my-card img { width: 100%; border-radius: 4px; filter: sepia(0.8) contrast(1.2); }
 .my-card .name { font-size: 20px; font-weight: bold; color: var(--card-text); margin-top: 5px; font-family: 'Cormorant Garamond', serif; }
+
+/* Трофеи под картой */
+.my-trophies { margin-top: 15px; display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; }
+.my-trophies .trophy-icon { width: 40px; height: 50px; background: var(--card-bg); border: 1px solid var(--wood-dark); border-radius: 3px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.my-trophies .trophy-icon img { width: 100%; height: 100%; object-fit: cover; filter: sepia(0.8); }
+
+.room-code-badge { position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,0.7); border: 1px solid var(--border); padding: 5px 10px; border-radius: 4px; font-size: 12px; color: var(--text-muted); }
+.room-code-badge b { color: var(--accent); letter-spacing: 2px; }
 
 .settings-btn { position: absolute; bottom: 20px; right: 20px; width: 44px; height: 44px; background: #111; border: 1px solid var(--border); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 22px; z-index: 30; }
 
@@ -105,19 +114,17 @@ input:focus { outline: none; border-color: var(--accent); }
 .copy-box { background: rgba(0,0,0,0.3); border: 1px dashed var(--border); padding: 15px; border-radius: 6px; display: flex; align-items: center; justify-content: center; margin: 20px 0; }
 .copy-box input { border: none; background: transparent; color: var(--accent); font-weight: bold; font-size: 28px; text-align: center; letter-spacing: 8px; width: 100%;}
 .lobby-players { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 20px 0; }
-.player-chip { background: var(--card-bg); color: var(--card-text); padding: 8px 16px; border-radius: 20px; font-weight: 600; font-size: 15px; border: 1px solid var(--wood-dark); }
+.player-chip { background: var(--card-bg); color: var(--card-text); padding: 8px 16px; border-radius: 20px; font-weight: 600; font-size: 15px; border: 1px solid var(--wood-dark); display: flex; align-items: center; gap: 10px;}
 
-/* Стили для коротких правил */
-.rules-content h4 { color: var(--accent); margin-top: 15px; margin-bottom: 5px; font-size: 18px; }
-.rules-content p { font-size: 14px; line-height: 1.5; color: var(--text-muted); margin: 0 0 10px 0; }
-.rules-content ul { padding-left: 20px; font-size: 14px; color: var(--text-muted); line-height: 1.5; margin-bottom: 10px;}
-.rules-content li { margin-bottom: 5px; }
+/* Изображение на главном экране */
+.mm-image { text-align: center; margin-top: 20px; }
+.mm-image img { max-width: 100%; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.5); }
 </style>
 </head>
 <body>
 
-<!-- Музыка (SoundHelix) -->
-<audio id="bgm" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3" loop></audio>
+<!-- Нуарный джаз -->
+<audio id="bgm" src="https://archive.org/download/filmnoirmusic/Film%20Noir%20%26%20Jazz.mp3" loop></audio>
 <audio id="sfxClick" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3" preload="auto"></audio>
 <audio id="sfxShift" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3" preload="auto"></audio>
 <audio id="sfxCatch" src="https://assets.mixkit.co/active_storage/sfx/2620/2620-preview.mp3" preload="auto"></audio>
@@ -143,7 +150,11 @@ input:focus { outline: none; border-color: var(--accent); }
     <div class="mm-rules">
       <h3>Как играть</h3>
       <p>Все игроки — шпионы. Каждый тайно является одним из персонажей на поле.</p>
-      <p style="margin-top:10px;"><button onclick="document.getElementById('modalRules').hidden = false">📖 Открыть правила</button></p>
+      <p style="margin-top:10px;"><a href="https://hobbygames.ru/download/rules/Noir_Rules.pdf" target="_blank">📖 Открыть полные правила (PDF)</a></p>
+    </div>
+    <!-- Добавляем скриншот оригинальной игры -->
+    <div class="mm-image">
+      <img src="https://cf.geekdo-images.com/8N4Xj4r4Vq7Xq4Vq7Xq4Vq7Xq4Vq7Xq4Vq7Xq4Vq7Xq4Vq7Xq4Vq7Xq4Vq7Xq4=/fit-in/600x600/filters:no_upscale()/pic1234567.jpg" alt="Оригинальная игра НУАР" onerror="this.style.display='none'">
     </div>
   </div>
 </div>
@@ -171,7 +182,6 @@ input:focus { outline: none; border-color: var(--accent); }
       <div class="log-list" id="logList"></div>
     </div>
     <div class="board-area">
-      <!-- Кнопки СТРОГО НАД полем -->
       <div class="action-bar">
         <button class="btn action" id="btnCatch" onclick="toggleMode('catch')">🎯 Поймать</button>
         <button class="btn action" id="btnInt" onclick="toggleMode('interrogate')">🔍 Допрос</button>
@@ -181,6 +191,7 @@ input:focus { outline: none; border-color: var(--accent); }
       </div>
     </div>
     <div class="sidebar-right">
+      <div class="room-code-badge">Комната: <b id="roomCodeDisplay">XXXX</b></div>
       <div class="turn-indicator" id="turnIndicator">Ход: ...</div>
       <div class="my-card-box">
         <h3>Ваша роль</h3>
@@ -188,6 +199,8 @@ input:focus { outline: none; border-color: var(--accent); }
           <img id="myImg" src="" alt="">
           <div class="name" id="myName"></div>
         </div>
+        <!-- Трофеи -->
+        <div class="my-trophies" id="myTrophies"></div>
       </div>
       <div class="settings-btn" onclick="document.getElementById('modalSettings').hidden = false">⚙️</div>
     </div>
@@ -222,6 +235,24 @@ input:focus { outline: none; border-color: var(--accent); }
       <button class="btn" style="padding:4px 8px; font-size:12px;" onclick="changeNick()">Изменить</button>
     </div>
     
+    <!-- Настройки хоста -->
+    <div class="setting-row" id="hostModeRow">
+      <span>Режим игры</span>
+      <select id="selectMode" onchange="changeMode(this.value)">
+        <option value="spy">Шпионские игры</option>
+        <option value="bandit">Бандит против Инспектора</option>
+        <option value="killer">Убийца против Сыщика</option>
+        <option value="thief">Вор против Начальника</option>
+        <option value="fbi">ФБР против Мафии</option>
+        <option value="heist">Ограбление века</option>
+      </select>
+    </div>
+
+    <div class="setting-row" id="hostPrivacyRow">
+      <span>Закрытая комната</span>
+      <input type="checkbox" id="togglePrivate" onchange="togglePrivate(this.checked)">
+    </div>
+    
     <div class="setting-row" id="hostRestartRow">
       <span>Рестарт игры</span>
       <button class="btn" style="padding:4px 8px; font-size:12px; background:var(--red); border:none; color:white;" onclick="if(confirm('Начать заново?')) sendAction({type:'startGame'})">Сбросить</button>
@@ -229,30 +260,6 @@ input:focus { outline: none; border-color: var(--accent); }
     
     <button class="btn danger" style="margin-top:15px;" onclick="leaveRoom()">Выйти в меню</button>
     <button class="btn primary" style="margin-top:5px;" onclick="document.getElementById('modalSettings').hidden = true">Закрыть</button>
-  </div>
-</div>
-
-<!-- МОДАЛКА ПРАВИЛ -->
-<div class="modal" id="modalRules" hidden>
-  <div class="modal-content" style="max-width: 700px;">
-    <h3>Правила НУАР</h3>
-    <div class="rules-content">
-      <p>Все игроки — шпионы. Каждый тайно является одним из персонажей на поле. Ваша задача — вычислить и «убить» чужих шпионов раньше, чем убьют вас.</p>
-      
-      <h4>Поле</h4>
-      <p>5×5 на 3–4 игроков, 6×6 на 5–6, 7×7 на 7–9. Победа — 3 трофея (3–4 игрока) или 4 трофея (5+).</p>
-
-      <h4>Ход игрока (только ОДНО действие за ход)</h4>
-      <ul>
-        <li><b>Сдвиг.</b> Выберите любой ряд или столбец и сдвиньте все карты на 1 клетку. Вышедшая карта возвращается с противоположной стороны. <i>Нельзя сразу отменять сдвиг предыдущего игрока (тот же ряд в обратную сторону).</i></li>
-        <li><b>Поймать.</b> Укажите персонажа на соседней с вами клетке (по вертикали, горизонтали или диагонали). Если это персонаж другого игрока — он пойман: забираете его как трофей, а он берёт новую тайную личность.</li>
-        <li><b>Допрос.</b> Укажите персонажа рядом с вами (или себя). Все игроки, чьи персонажи стоят рядом с целью (включая владельца личности), поднимают руку. Так вы собираете информацию.</li>
-      </ul>
-
-      <h4>Совет</h4>
-      <p>Внимание, логика и память — три компонента успеха. Следите, кто поднимает руку, кто как двигает поле и кого пытается поймать.</p>
-    </div>
-    <button class="btn primary" style="margin-top:15px;" onclick="document.getElementById('modalRules').hidden = true">Понятно</button>
   </div>
 </div>
 
@@ -308,7 +315,7 @@ socket.on('state', s => {
   if (!replayInProgress) {
     handleLog();
     render();
-    unlockUI(); // Разблокируем кнопки при получении нового состояния
+    unlockUI(); 
   }
 });
 
@@ -318,7 +325,7 @@ socket.on('errorMsg', msg => {
     window.location.href = window.location.pathname;
   } else { 
     alert(msg); 
-    unlockUI(); // Разблокируем кнопки при ошибке
+    unlockUI(); 
   }
 });
 
@@ -354,15 +361,21 @@ function sendAction(msg) {
   isActionLocked = true;
   socket.emit('action', msg); 
   
-  // Страховка: если сервер не ответил за 2 секунды, разблокируем кнопки
   if (unlockTimeout) clearTimeout(unlockTimeout);
   unlockTimeout = setTimeout(unlockUI, 2000);
+}
+
+function kickPlayer(id) {
+  if(confirm('Выгнать игрока?')) sendAction({type:'kick', playerId: id});
 }
 
 function changeNick() {
   const n = prompt('Новый ник:', myName);
   if(n && n.trim()) { myName = n.trim(); localStorage.setItem('noar_name', myName); sendAction({type:'changeName', name: myName}); }
 }
+
+function changeMode(m) { sendAction({type:'changeSettings', gameMode: m}); }
+function togglePrivate(isPriv) { sendAction({type:'changeSettings', isPrivate: isPriv}); }
 
 function handleLog() {
   if(!state.log) return;
@@ -373,7 +386,7 @@ function handleLog() {
   }
 }
 
-// РЕПЛЕЙ ПРЯМО НА ДОСКЕ
+// РЕПЛЕЙ
 function replayLog(entry) {
   if (!entry.prevBoard || !entry.currBoard || replayInProgress) return;
   playSfx('sfxClick');
@@ -427,26 +440,46 @@ function render() {
 
   if(state.phase === 'lobby') {
     $('shareLink').value = state.code;
-    $('lobbyPlayers').innerHTML = state.players.map(p=>`<div class="player-chip">${p.name} ${p.isHost?'👑':''}</div>`).join('');
+    $('lobbyPlayers').innerHTML = state.players.map(p=>`
+      <div class="player-chip">
+        ${p.name} ${p.isHost?'👑':''}
+        ${(me.isHost && p.id !== me.id) ? `<button class="kick-btn" onclick="kickPlayer('${p.id}')">✕</button>` : ''}
+      </div>`).join('');
     $('btnStart').hidden = !me.isHost;
     $('btnWait').hidden = me.isHost;
     return;
   }
 
+  $('roomCodeDisplay').textContent = state.code;
+
   $('topPlayers').innerHTML = state.players.map(p => `
     <div class="player-badge ${p.id===state.turnId?'turn':''} ${p.id===state.myId?'me':''}">
       <span>${p.name}</span>
       <div>${p.trophies.map(t=>'🏆').join('')}</div>
+      ${(me.isHost && p.id !== me.id && state.phase === 'lobby') ? `<button class="kick-btn" onclick="kickPlayer('${p.id}')">✕</button>` : ''}
     </div>
   `).join('');
 
+  // Настройки хоста
+  $('hostModeRow').hidden = !me.isHost;
+  $('hostPrivacyRow').hidden = !me.isHost;
   $('hostRestartRow').hidden = !me.isHost;
+  if(me.isHost) {
+    $('selectMode').value = state.gameMode || 'spy';
+    $('togglePrivate').checked = state.isPrivate || false;
+  }
 
   const myCh = CHARACTERS[me.charIndex];
   if (myCh) {
     $('myImg').src = myCh.img;
     $('myName').textContent = myCh.name;
   }
+
+  // Трофеи
+  $('myTrophies').innerHTML = me.trophies.map(tIdx => {
+    const ch = CHARACTERS[tIdx];
+    return `<div class="trophy-icon"><img src="${ch.img}" title="${ch.name}"></div>`;
+  }).join('');
 
   $('logList').innerHTML = state.log.map((e, idx) => `
     <div class="log-entry ${e.kind}" onclick="replayLog(state.log[${idx}])">${e.text}</div>
