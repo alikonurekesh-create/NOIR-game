@@ -12,31 +12,11 @@ app.use(express.static(path.join(__dirname, 'public')));
 const rooms = new Map();
 
 const CHARACTERS = [
-  { name:'Закари', img:'https://api.dicebear.com/7.x/avataaars/svg?seed=Zachary' },
-  { name:'Эллис', img:'https://api.dicebear.com/7.x/avataaars/svg?seed=Ellis' },
-  { name:'Райан', img:'https://api.dicebear.com/7.x/avataaars/svg?seed=Ryan' },
-  { name:'Куинтон', img:'https://api.dicebear.com/7.x/avataaars/svg?seed=Quinton' },
-  { name:'Саймон', img:'https://api.dicebear.com/7.x/avataaars/svg?seed=Simon' },
-  { name:'Тревор', img:'https://api.dicebear.com/7.x/avataaars/svg?seed=Trevor' },
-  { name:'Улисс', img:'https://api.dicebear.com/7.x/avataaars/svg?seed=Ulysses' },
-  { name:'Ивонн', img:'https://api.dicebear.com/7.x/avataaars/svg?seed=Yvonne' },
-  { name:'Дейдра', img:'https://api.dicebear.com/7.x/avataaars/svg?seed=Deirdre' },
-  { name:'Мэрион', img:'https://api.dicebear.com/7.x/avataaars/svg?seed=Marion' },
-  { name:'Вильгельм', img:'https://api.dicebear.com/7.x/avataaars/svg?seed=Wilhelm' },
-  { name:'Бэррин', img:'https://api.dicebear.com/7.x/avataaars/svg?seed=Barrin' },
-  { name:'Клайв', img:'https://api.dicebear.com/7.x/avataaars/svg?seed=Clive' },
-  { name:'Горацио', img:'https://api.dicebear.com/7.x/avataaars/svg?seed=Horatio' },
-  { name:'Джулиан', img:'https://api.dicebear.com/7.x/avataaars/svg?seed=Julian' },
-  { name:'Владимир', img:'https://api.dicebear.com/7.x/avataaars/svg?seed=Vladimir' },
-  { name:'Франклин', img:'https://api.dicebear.com/7.x/avataaars/svg?seed=Franklin' },
-  { name:'Женева', img:'https://api.dicebear.com/7.x/avataaars/svg?seed=Geneva' },
-  { name:'Офелия', img:'https://api.dicebear.com/7.x/avataaars/svg?seed=Ophelia' },
-  { name:'Нейл', img:'https://api.dicebear.com/7.x/avataaars/svg?seed=Neil' },
-  { name:'Кристоф', img:'https://api.dicebear.com/7.x/avataaars/svg?seed=Kristoff' },
-  { name:'Лайнус', img:'https://api.dicebear.com/7.x/avataaars/svg?seed=Linus' },
-  { name:'Ирма', img:'https://api.dicebear.com/7.x/avataaars/svg?seed=Irma' },
-  { name:'Фиби', img:'https://api.dicebear.com/7.x/avataaars/svg?seed=Phoebe' },
-  { name:'Эрнест', img:'https://api.dicebear.com/7.x/avataaars/svg?seed=Ernest' }
+  { name:'Закари' }, { name:'Эллис' }, { name:'Райан' }, { name:'Куинтон' }, { name:'Саймон' },
+  { name:'Тревор' }, { name:'Улисс' }, { name:'Ивонн' }, { name:'Дейдра' }, { name:'Мэрион' },
+  { name:'Вильгельм' }, { name:'Бэррин' }, { name:'Клайв' }, { name:'Горацио' }, { name:'Джулиан' },
+  { name:'Владимир' }, { name:'Франклин' }, { name:'Женева' }, { name:'Офелия' }, { name:'Нейл' },
+  { name:'Кристоф' }, { name:'Лайнус' }, { name:'Ирма' }, { name:'Фиби' }, { name:'Эрнест' }
 ];
 
 const shuffle = a => { for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
@@ -48,10 +28,15 @@ const isAdjacent = (a, b, n) => {
 };
 const makeCode = () => Array.from({length:4},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random()*32)]).join('');
 
-function log(r, text, kind='info') {
+function log(r, text, kind='info', actionData=null) {
   r.logSeq++;
-  r.log.push({ id: r.logSeq, text, kind, boardSnapshot: [...r.board], deadSnapshot: Array.from(r.dead) });
-  if(r.log.length > 100) r.log.shift();
+  r.log.push({ 
+    id: r.logSeq, text, kind, 
+    prevBoard: actionData ? actionData.prevBoard : null,
+    currBoard: actionData ? actionData.currBoard : null,
+    highlightCells: actionData ? actionData.highlightCells : null
+  });
+  if(r.log.length > 50) r.log.shift();
 }
 
 function broadcast(r) {
@@ -69,8 +54,7 @@ function sanitize(r, pid) {
     })),
     myId: pid, myPos: me && me.charIndex != null ? r.board.indexOf(me.charIndex) : -1,
     turnId: r.players[r.turn] ? r.players[r.turn].id : null,
-    trophiesToWin: r.trophiesToWin, winnerId: r.winner, log: r.log,
-    isPrivate: r.isPrivate, gameMode: r.gameMode
+    trophiesToWin: r.trophiesToWin, winnerId: r.winner, log: r.log
   };
 }
 
@@ -87,7 +71,7 @@ function startGame(r) {
   r.turn = Math.floor(Math.random()*n); 
   r.phase = 'playing';
   r.lastActionTime = 0;
-  log(r, `🎬 Игра началась. Поле ${size}×${size}. Победа — ${r.trophiesToWin} трофея.`, 'info');
+  log(r, `🎬 Игра началась. Поле ${size}×${size}.`);
 }
 
 function endTurn(r) {
@@ -102,8 +86,7 @@ io.on('connection', socket => {
     const code = makeCode();
     const r = { 
       code, hostId: playerId, phase: 'lobby', players: [], board: [], dead: new Set(), 
-      turn: 0, log: [], logSeq: 0, trophiesToWin: 3, winner: null, boardSize: 5, 
-      isPrivate: false, gameMode: 'spy', lastActionTime: 0
+      turn: 0, log: [], logSeq: 0, trophiesToWin: 3, winner: null, boardSize: 5, lastActionTime: 0
     };
     r.players.push({ id: playerId, name, charIndex: null, trophies: [], connected: true, socketId: socket.id });
     rooms.set(code, r);
@@ -149,35 +132,18 @@ io.on('connection', socket => {
       startGame(r); return broadcast(r);
     }
 
-    if (msg.type === 'kick') {
-      if (player.id !== r.hostId) return;
-      const kickId = msg.playerId;
-      r.players = r.players.filter(p => p.id !== kickId);
-      if (r.phase === 'playing' && r.players[r.turn] && r.players[r.turn].id === kickId) endTurn(r);
-      return broadcast(r);
-    }
-
-    if (msg.type === 'changeSettings') {
-      if (player.id !== r.hostId) return;
-      if (msg.isPrivate !== undefined) r.isPrivate = msg.isPrivate;
-      if (msg.gameMode !== undefined) r.gameMode = msg.gameMode;
-      return broadcast(r);
-    }
-    
     if (msg.type === 'changeName') {
       player.name = String(msg.name).slice(0,16);
       return broadcast(r);
     }
 
     if (r.phase !== 'playing' || r.players[r.turn].id !== player.id) return;
-    
-    // Защита от спама с уведомлением клиента
-    if (Date.now() - r.lastActionTime < 1000) {
-      return socket.emit('errorMsg', 'Слишком быстро! Подождите секунду.');
-    }
+    if (Date.now() - r.lastActionTime < 1000) return; // 1 секунда между ходами
     r.lastActionTime = Date.now();
 
     const n = r.boardSize;
+    const prevBoard = [...r.board];
+
     if (msg.type === 'shift') {
       const { axis, index, dir } = msg;
       if(axis === 'row') {
@@ -189,7 +155,7 @@ io.on('connection', socket => {
         if(dir===1) col.unshift(col.pop()); else col.push(col.shift());
         for(let i=0;i<n;i++) r.board[i*n+index] = col[i];
       }
-      log(r, `↔️ ${player.name} сдвинул ряд/столбец`, 'shift');
+      log(r, `↔️ ${player.name} сдвинул карты`, 'shift', { prevBoard, currBoard: [...r.board] });
       endTurn(r); return broadcast(r);
     }
 
@@ -198,18 +164,22 @@ io.on('connection', socket => {
       const myPos = r.board.indexOf(player.charIndex);
       if (!isAdjacent(myPos, cell, n)) return socket.emit('errorMsg', 'Слишком далеко');
       const ch = r.board[cell];
-      if (r.dead.has(ch)) return socket.emit('errorMsg', 'Этот подозреваемый уже мертв');
+      if (r.dead.has(ch)) return socket.emit('errorMsg', 'Уже мертв');
+      
       const victim = r.players.find(x => x.id !== player.id && x.charIndex === ch);
+      let hl = [cell];
+      
       if (victim) {
         r.dead.add(ch); player.trophies.push(ch);
-        log(r, `💀 ${player.name} убил ${victim.name}!`, 'catch');
+        log(r, `💀 ${player.name} убил ${victim.name}!`, 'catch', { prevBoard, currBoard: [...r.board], highlightCells: hl });
         const held = new Set(r.players.filter(x => x !== victim).map(x => x.charIndex));
         const options = r.board.filter(c => !r.dead.has(c) && !held.has(c));
         if (options.length) victim.charIndex = options[Math.floor(Math.random()*options.length)];
         if (player.trophies.length >= r.trophiesToWin) {
-          r.phase = 'over'; r.winner = player.id; log(r, `🏆 ${player.name} побеждает!`, 'win'); return broadcast(r);
+          r.phase = 'over'; r.winner = player.id; log(r, `🏆 ${player.name} побеждает!`, 'win');
+          return broadcast(r);
         }
-      } else { log(r, `❌ ${player.name} промахнулся.`, 'catchFail'); }
+      } else { log(r, `❌ ${player.name} промахнулся.`, 'catchFail', { prevBoard, currBoard: [...r.board], highlightCells: hl }); }
       endTurn(r); return broadcast(r);
     }
 
@@ -218,12 +188,15 @@ io.on('connection', socket => {
       const myPos = r.board.indexOf(player.charIndex);
       if (cell !== myPos && !isAdjacent(myPos, cell, n)) return socket.emit('errorMsg', 'Слишком далеко');
       const ch = r.board[cell];
-      if (r.dead.has(ch)) return socket.emit('errorMsg', 'Этот подозреваемый уже мертв');
+      if (r.dead.has(ch)) return socket.emit('errorMsg', 'Уже мертв');
+      
       const hands = r.players.filter(pl => {
         if (pl.charIndex === ch) return true;
         return isAdjacent(r.board.indexOf(pl.charIndex), cell, n);
-      }).map(pl => pl.name);
-      log(r, `🔍 ${player.name} допрашивает «${CHARACTERS[ch].name}». Руки: ${hands.join(', ') || 'никто'}`, 'interrogate');
+      });
+      
+      const hl = [cell]; // Визуально выделяем допрошенную карту
+      log(r, `🔍 ${player.name} допрашивает «${CHARACTERS[ch].name}». Руки: ${hands.map(h=>h.name).join(', ') || 'никто'}`, 'interrogate', { prevBoard, currBoard: [...r.board], highlightCells: hl });
       endTurn(r); return broadcast(r);
     }
   });
