@@ -8,20 +8,17 @@ const app = express();
 const server = http.createServer(app);
 const io = new Server(server);
 
-// --- ИСПРАВЛЕНИЕ ДЛЯ PDF ---
-// Принудительно открываем PDF в браузере, а не скачиваем
+// Отдаем PDF правильно
 app.get('/rules.pdf', (req, res) => {
   const filePath = path.join(__dirname, 'public', 'rules.pdf');
   if (fs.existsSync(filePath)) {
     res.setHeader('Content-Type', 'application/pdf');
-    res.setHeader('Content-Disposition', 'inline; filename="rules.pdf"');
     const stream = fs.createReadStream(filePath);
     stream.pipe(res);
   } else {
-    res.status(404).send('Файл правил не найден. Загрузите rules.pdf в папку public.');
+    res.status(404).send('Файл правил не найден.');
   }
 });
-// --------------------------
 
 app.use(express.static(path.join(__dirname, 'public')));
 
@@ -154,7 +151,7 @@ io.on('connection', socket => {
     }
 
     if (r.phase !== 'playing' || r.players[r.turn].id !== player.id) return;
-    if (Date.now() - r.lastActionTime < 1000) return; // 1 секунда между ходами
+    if (Date.now() - r.lastActionTime < 1000) return;
     r.lastActionTime = Date.now();
 
     const n = r.boardSize;
