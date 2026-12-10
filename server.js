@@ -7,6 +7,11 @@ const app = express();
 const server = http.createServer(app);
 const io = new Server(server);
 
+// Правильная отдача PDF (открывается в браузере, а не скачивается)
+app.get('/rules.pdf', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'rules.pdf'));
+});
+
 app.use(express.static(path.join(__dirname, 'public')));
 
 const rooms = new Map();
