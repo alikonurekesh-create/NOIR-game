@@ -50,7 +50,6 @@ const makeCode = () => Array.from({length:4},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ234567
 
 function log(r, text, kind='info') {
   r.logSeq++;
-  // Сохраняем снимок доски для истории
   r.log.push({ id: r.logSeq, text, kind, boardSnapshot: [...r.board], deadSnapshot: Array.from(r.dead) });
   if(r.log.length > 100) r.log.shift();
 }
@@ -83,15 +82,11 @@ function startGame(r) {
   r.board = shuffle(selected);
   r.dead = new Set(); r.log = []; r.logSeq = 0; r.winner = null;
   r.trophiesToWin = n <= 4 ? 3 : 4;
-  
-  // Случайная выдача личностей
   const assigned = shuffle(r.board.slice()).slice(0,n);
   r.players.forEach((p,i) => { p.charIndex = assigned[i]; p.trophies = []; });
-  
-  // Случайный первый ход
   r.turn = Math.floor(Math.random()*n); 
   r.phase = 'playing';
-  
+  r.lastActionTime = 0;
   log(r, `🎬 Игра началась. Поле ${size}×${size}. Победа — ${r.trophiesToWin} трофея.`, 'info');
 }
 
@@ -100,7 +95,6 @@ function endTurn(r) {
   let next = (r.turn+1)%n, guard = 0;
   while(!r.players[next].connected && guard < n) { next=(next+1)%n; guard++; }
   r.turn = next;
-  r.lastActionTime = Date.now(); // Защита от спама
 }
 
 io.on('connection', socket => {
@@ -121,16 +115,28 @@ io.on('connection', socket => {
     const r = rooms.get(code);
     if (!r) return socket.emit('errorMsg', 'Комната не найдена');
     
-    // Если игрок уже есть (например, перезагрузил страницу)
     let p = r.players.find(x => x.id === playerId);
     if (p) { 
       p.connected = true; p.socketId = socket.id; p.name = name; 
     } else {
-      // Заход во время игры (в зал ожидания)
       r.players.push({ id: playerId, name, charIndex: null, trophies: [], connected: true, socketId: socket.id });
     }
     socket.join(code); socket.roomCode = code; socket.playerId = playerId;
     broadcast(r);
+  });
+
+  socket.on('leaveRoom', ({ code, playerId }) => {
+    const r = rooms.get(code);
+    if (!r) return;
+    r.players = r.players.filter(p => p.id !== playerId);
+    if (r.phase === 'lobby' && r.players.length === 0) {
+      rooms.delete(code);
+    } else {
+      if (r.hostId === playerId && r.players.length > 0) r.hostId = r.players[0].id;
+      broadcast(r);
+    }
+    socket.leave(code);
+    socket.roomCode = null;
   });
 
   socket.on('action', (msg) => {
@@ -147,7 +153,6 @@ io.on('connection', socket => {
       if (player.id !== r.hostId) return;
       const kickId = msg.playerId;
       r.players = r.players.filter(p => p.id !== kickId);
-      // Если удалили того, чей сейчас ход - передаем ход дальше
       if (r.phase === 'playing' && r.players[r.turn] && r.players[r.turn].id === kickId) endTurn(r);
       return broadcast(r);
     }
@@ -165,8 +170,11 @@ io.on('connection', socket => {
     }
 
     if (r.phase !== 'playing' || r.players[r.turn].id !== player.id) return;
-    // Защита от двойного клика (не чаще 1 действия в секунду)
-    if (Date.now() - r.lastActionTime < 1000) return;
+    
+    // Защита от спама с уведомлением клиента
+    if (Date.now() - r.lastActionTime < 1000) {
+      return socket.emit('errorMsg', 'Слишком быстро! Подождите секунду.');
+    }
     r.lastActionTime = Date.now();
 
     const n = r.boardSize;
@@ -188,9 +196,9 @@ io.on('connection', socket => {
     if (msg.type === 'catch') {
       const { cell } = msg;
       const myPos = r.board.indexOf(player.charIndex);
-      if (!isAdjacent(myPos, cell, n)) return;
+      if (!isAdjacent(myPos, cell, n)) return socket.emit('errorMsg', 'Слишком далеко');
       const ch = r.board[cell];
-      if (r.dead.has(ch)) return;
+      if (r.dead.has(ch)) return socket.emit('errorMsg', 'Этот подозреваемый уже мертв');
       const victim = r.players.find(x => x.id !== player.id && x.charIndex === ch);
       if (victim) {
         r.dead.add(ch); player.trophies.push(ch);
@@ -208,9 +216,9 @@ io.on('connection', socket => {
     if (msg.type === 'interrogate') {
       const { cell } = msg;
       const myPos = r.board.indexOf(player.charIndex);
-      if (cell !== myPos && !isAdjacent(myPos, cell, n)) return;
+      if (cell !== myPos && !isAdjacent(myPos, cell, n)) return socket.emit('errorMsg', 'Слишком далеко');
       const ch = r.board[cell];
-      if (r.dead.has(ch)) return;
+      if (r.dead.has(ch)) return socket.emit('errorMsg', 'Этот подозреваемый уже мертв');
       const hands = r.players.filter(pl => {
         if (pl.charIndex === ch) return true;
         return isAdjacent(r.board.indexOf(pl.charIndex), cell, n);
