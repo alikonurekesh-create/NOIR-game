@@ -110,8 +110,8 @@ input:focus { outline: none; border-color: var(--accent); }
 </head>
 <body>
 
-<!-- Музыка (Take Five) -->
-<audio id="bgm" src="https://archive.org/download/03%20-%20Take%20Five.mp3" loop></audio>
+<!-- Вернул ту самую музыку (SoundHelix) -->
+<audio id="bgm" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3" loop></audio>
 <audio id="sfxClick" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3" preload="auto"></audio>
 <audio id="sfxShift" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3" preload="auto"></audio>
 <audio id="sfxCatch" src="https://assets.mixkit.co/active_storage/sfx/2620/2620-preview.mp3" preload="auto"></audio>
@@ -137,6 +137,7 @@ input:focus { outline: none; border-color: var(--accent); }
     <div class="mm-rules">
       <h3>Как играть</h3>
       <p>Все игроки — шпионы. Каждый тайно является одним из персонажей на поле.</p>
+      <!-- Ссылка на PDF через сервер -->
       <p style="margin-top:10px;"><a href="/rules.pdf" target="_blank">📖 Открыть полные правила (PDF)</a></p>
     </div>
   </div>
@@ -165,7 +166,7 @@ input:focus { outline: none; border-color: var(--accent); }
       <div class="log-list" id="logList"></div>
     </div>
     <div class="board-area">
-      <!-- Кнопки теперь над полем -->
+      <!-- Кнопки теперь СТРОГО НАД полем -->
       <div class="action-bar">
         <button class="btn action" id="btnCatch" onclick="toggleMode('catch')">🎯 Поймать</button>
         <button class="btn action" id="btnInt" onclick="toggleMode('interrogate')">🔍 Допрос</button>
@@ -311,7 +312,7 @@ function leaveRoom() {
 }
 
 function sendAction(msg) { 
-  if (isActionLocked) return;
+  if (isActionLocked) return; // Жесткая блокировка кликов на клиенте
   isActionLocked = true;
   socket.emit('action', msg); 
 }
@@ -330,7 +331,7 @@ function handleLog() {
   }
 }
 
-// РЕПЛЕЙ ПРЯМО НА ДОСКЕ
+// РЕПЛЕЙ ПРЯМО НА ДОСКЕ (как в шахматах)
 function replayLog(entry) {
   if (!entry.prevBoard || !entry.currBoard || replayInProgress) return;
   playSfx('sfxClick');
@@ -339,6 +340,7 @@ function replayLog(entry) {
   const n = state.boardSize;
   let cellW = 80, cellH = 110, gap = 4;
 
+  // 1. Мгновенно ставим карты в позицию "ДО"
   for (let i = 0; i < n * n; i++) {
     const chIdx = entry.prevBoard[i];
     const row = Math.floor(i / n), col = i % n;
@@ -350,6 +352,7 @@ function replayLog(entry) {
     }
   }
 
+  // 2. Через 500мс плавно двигаем в позицию "ПОСЛЕ"
   setTimeout(() => {
     for (let i = 0; i < n * n; i++) {
       const chIdx = entry.currBoard[i];
@@ -366,6 +369,7 @@ function replayLog(entry) {
     }
   }, 500);
 
+  // 3. Возвращаем актуальный рендер
   setTimeout(() => {
     replayInProgress = false;
     currentBoardSize = 0; 
