@@ -77,7 +77,6 @@ function startGame(r) {
 function endTurn(r) {
   const n = r.players.length;
   let next = (r.turn+1)%n, guard = 0;
-  // Пропускаем только тех, кто отключился (если такие есть)
   while(!r.players[next].connected && guard < n) { next=(next+1)%n; guard++; }
   r.turn = next;
 }
@@ -132,7 +131,6 @@ io.on('connection', socket => {
     const player = r.players.find(p => p.id === socket.playerId);
     if (!player) return;
 
-    // --- ДЕЙСТВИЯ ХОСТА ---
     if (msg.type === 'startGame') {
       if (player.id !== r.hostId) return socket.emit('errorMsg', 'Только хост может начать игру');
       startGame(r); return broadcast(r);
@@ -152,18 +150,16 @@ io.on('connection', socket => {
       if (msg.gameMode !== undefined) r.gameMode = msg.gameMode;
       return broadcast(r);
     }
-    // ----------------------
 
     if (msg.type === 'changeName') {
       player.name = String(msg.name).slice(0,16);
       return broadcast(r);
     }
 
-    // --- ПРОВЕРКА ХОДОВ ---
     if (r.phase !== 'playing') return socket.emit('errorMsg', 'Игра еще не началась');
     if (r.players[r.turn].id !== player.id) return socket.emit('errorMsg', 'Сейчас не ваш ход!');
     
-    // Никаких блокировок по времени, ход передается моментально
+    // Никаких задержек!
 
     const n = r.boardSize;
     const prevBoard = [...r.board];
