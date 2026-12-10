@@ -54,7 +54,8 @@ function sanitize(r, pid) {
     })),
     myId: pid, myPos: me && me.charIndex != null ? r.board.indexOf(me.charIndex) : -1,
     turnId: r.players[r.turn] ? r.players[r.turn].id : null,
-    trophiesToWin: r.trophiesToWin, winnerId: r.winner, log: r.log
+    trophiesToWin: r.trophiesToWin, winnerId: r.winner, log: r.log,
+    isPrivate: r.isPrivate, gameMode: r.gameMode
   };
 }
 
@@ -86,7 +87,8 @@ io.on('connection', socket => {
     const code = makeCode();
     const r = { 
       code, hostId: playerId, phase: 'lobby', players: [], board: [], dead: new Set(), 
-      turn: 0, log: [], logSeq: 0, trophiesToWin: 3, winner: null, boardSize: 5, lastActionTime: 0
+      turn: 0, log: [], logSeq: 0, trophiesToWin: 3, winner: null, boardSize: 5, lastActionTime: 0,
+      isPrivate: false, gameMode: 'spy'
     };
     r.players.push({ id: playerId, name, charIndex: null, trophies: [], connected: true, socketId: socket.id });
     rooms.set(code, r);
@@ -99,6 +101,8 @@ io.on('connection', socket => {
     if (!r) return socket.emit('errorMsg', 'Комната не найдена');
     
     let p = r.players.find(x => x.id === playerId);
+    if (!p && r.isPrivate) return socket.emit('errorMsg', 'Это приватная игра. Вход закрыт.');
+
     if (p) { 
       p.connected = true; p.socketId = socket.id; p.name = name; 
     } else {
@@ -128,10 +132,27 @@ io.on('connection', socket => {
     const player = r.players.find(p => p.id === socket.playerId);
     if (!player) return;
 
+    // --- ДЕЙСТВИЯ ХОСТА ---
     if (msg.type === 'startGame') {
       if (player.id !== r.hostId) return socket.emit('errorMsg', 'Только хост может начать игру');
       startGame(r); return broadcast(r);
     }
+    
+    if (msg.type === 'kick') {
+      if (player.id !== r.hostId) return;
+      const kickId = msg.playerId;
+      r.players = r.players.filter(p => p.id !== kickId);
+      if (r.phase === 'playing' && r.players[r.turn] && r.players[r.turn].id === kickId) endTurn(r);
+      return broadcast(r);
+    }
+
+    if (msg.type === 'changeSettings') {
+      if (player.id !== r.hostId) return;
+      if (msg.isPrivate !== undefined) r.isPrivate = msg.isPrivate;
+      if (msg.gameMode !== undefined) r.gameMode = msg.gameMode;
+      return broadcast(r);
+    }
+    // ----------------------
 
     if (msg.type === 'changeName') {
       player.name = String(msg.name).slice(0,16);
@@ -140,16 +161,10 @@ io.on('connection', socket => {
 
     // --- ЖЕСТКАЯ ПРОВЕРКА ХОДОВ ---
     if (r.phase !== 'playing') return socket.emit('errorMsg', 'Игра еще не началась');
+    if (r.players[r.turn].id !== player.id) return socket.emit('errorMsg', 'Сейчас не ваш ход!');
+    if (Date.now() - r.lastActionTime < 1500) return socket.emit('errorMsg', 'Слишком быстро! Подождите.');
     
-    if (r.players[r.turn].id !== player.id) {
-      return socket.emit('errorMsg', 'Сейчас не ваш ход!');
-    }
-    
-    if (Date.now() - r.lastActionTime < 1500) {
-      return socket.emit('errorMsg', 'Слишком быстро! Подождите немного.');
-    }
     r.lastActionTime = Date.now();
-
     const n = r.boardSize;
     const prevBoard = [...r.board];
 
@@ -171,11 +186,9 @@ io.on('connection', socket => {
     if (msg.type === 'catch') {
       const { cell } = msg;
       const myPos = r.board.indexOf(player.charIndex);
-      
-      if (!isAdjacent(myPos, cell, n)) return socket.emit('errorMsg', 'Ловить можно только рядом с собой');
-      
+      if (!isAdjacent(myPos, cell, n)) return socket.emit('errorMsg', 'Слишком далеко');
       const ch = r.board[cell];
-      if (r.dead.has(ch)) return socket.emit('errorMsg', 'Этот подозреваемый уже мертв');
+      if (r.dead.has(ch)) return socket.emit('errorMsg', 'Уже мертв');
       
       const victim = r.players.find(x => x.id !== player.id && x.charIndex === ch);
       let hl = [cell];
@@ -190,20 +203,16 @@ io.on('connection', socket => {
           r.phase = 'over'; r.winner = player.id; log(r, `🏆 ${player.name} побеждает!`, 'win');
           return broadcast(r);
         }
-      } else { 
-        log(r, `❌ ${player.name} промахнулся.`, 'catchFail', { prevBoard, currBoard: [...r.board], highlightCells: hl }); 
-      }
+      } else { log(r, `❌ ${player.name} промахнулся.`, 'catchFail', { prevBoard, currBoard: [...r.board], highlightCells: hl }); }
       endTurn(r); return broadcast(r);
     }
 
     if (msg.type === 'interrogate') {
       const { cell } = msg;
       const myPos = r.board.indexOf(player.charIndex);
-      
-      if (cell !== myPos && !isAdjacent(myPos, cell, n)) return socket.emit('errorMsg', 'Допрос можно проводить только рядом с собой');
-      
+      if (cell !== myPos && !isAdjacent(myPos, cell, n)) return socket.emit('errorMsg', 'Слишком далеко');
       const ch = r.board[cell];
-      if (r.dead.has(ch)) return socket.emit('errorMsg', 'Этот подозреваемый уже мертв');
+      if (r.dead.has(ch)) return socket.emit('errorMsg', 'Уже мертв');
       
       const hands = r.players.filter(pl => {
         if (pl.charIndex === ch) return true;
