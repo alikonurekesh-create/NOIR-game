@@ -15,17 +15,26 @@ body.light-theme {
   --border: #ccc; --wood: #d4a373; --wood-dark: #b07d4b; --btn-bg: #e2e8f0;
 }
 * { box-sizing: border-box; }
-body { margin: 0; height: 100vh; color: var(--text); font-family: 'Inter', sans-serif; overflow: hidden; display: flex; flex-direction: column; }
+body { 
+  margin: 0; height: 100vh; color: var(--text); font-family: 'Inter', sans-serif; overflow: hidden; display: flex; flex-direction: column; 
+  background: #0f1115; /* Fallback color */
+}
 
-/* ===== ГЛАВНЫЙ ЭКРАН (ВЕРТИКАЛЬНЫЙ) ===== */
+/* ===== ГЛАВНЫЙ ЭКРАН ===== */
 #mainMenu { 
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   height: 100vh; 
-  background: linear-gradient(rgba(10, 11, 16, 0.7), rgba(10, 11, 16, 0.95)), url('https://images.unsplash.com/photo-1478720568477-152d9b164e26?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;
+  background: radial-gradient(circle at center, #1a1e24 0%, #050608 100%);
+  position: relative;
 }
-.mm-header { text-align: center; margin-bottom: 40px; }
+#mainMenu::before {
+  content: ''; position: absolute; inset: 0; opacity: 0.15;
+  background: repeating-linear-gradient(45deg, #000 0, #000 2px, #111 2px, #111 4px);
+  pointer-events: none;
+}
+.mm-header { text-align: center; margin-bottom: 40px; z-index: 1;}
 .mm-brand { font-family: 'Cinzel', serif; color: var(--accent); font-size: 22px; letter-spacing: 8px; text-shadow: 0 0 15px rgba(229, 192, 90, 0.6); }
-.mm-game-list { width: 100%; max-width: 650px; display: flex; flex-direction: column; gap: 20px; padding: 0 20px; }
+.mm-game-list { width: 100%; max-width: 650px; display: flex; flex-direction: column; gap: 20px; padding: 0 20px; z-index: 1;}
 .mm-game-item { 
   background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 30px; 
   display: flex; align-items: center; gap: 25px; backdrop-filter: blur(15px); 
@@ -44,14 +53,10 @@ body { margin: 0; height: 100vh; color: var(--text); font-family: 'Inter', sans-
 .mm-actions input:focus { outline: none; border-color: var(--accent); }
 .mm-actions .row { display: flex; gap: 10px; }
 
-/* ===== ИГРОВОЙ ЭКРАН (РАЗМЫТЫЙ ФОН) ===== */
+/* ===== ИГРОВОЙ ЭКРАН ===== */
 #gameScreen { 
   display: flex; flex-direction: column; height: 100vh; overflow: hidden; position: relative;
-}
-#gameScreen::before {
-  content: ''; position: absolute; inset: 0; 
-  background: linear-gradient(rgba(10, 11, 16, 0.8), rgba(10, 11, 16, 0.95)), url('https://images.unsplash.com/photo-1478720568477-152d9b164e26?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;
-  filter: blur(8px); z-index: -1; transform: scale(1.05);
+  background: radial-gradient(circle at center, #1a1e24 0%, #050608 100%);
 }
 .top-bar { height: 60px; background: rgba(15, 20, 28, 0.9); border-bottom: 1px solid var(--border); display: flex; align-items: center; padding: 0 20px; gap: 10px; flex-shrink: 0; backdrop-filter: blur(10px); }
 .player-badge { display: flex; align-items: center; gap: 8px; background: rgba(0,0,0,0.5); padding: 6px 12px; border-radius: 20px; border: 1px solid var(--border); font-size: 14px; }
@@ -111,7 +116,7 @@ body { margin: 0; height: 100vh; color: var(--text); font-family: 'Inter', sans-
 .settings-btn:hover { transform: rotate(90deg); border-color: var(--accent); color: var(--accent); }
 
 /* Лобби */
-#lobbyWaitScreen { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; padding: 20px; background: linear-gradient(rgba(10, 11, 16, 0.8), rgba(10, 11, 16, 0.95)), url('https://images.unsplash.com/photo-1478720568477-152d9b164e26?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat; }
+#lobbyWaitScreen { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; padding: 20px; background: radial-gradient(circle at center, #1a1e24 0%, #050608 100%); }
 .lobby-box { background: var(--panel); border: 1px solid var(--border); padding: 40px; border-radius: 12px; text-align: center; max-width: 500px; width: 100%; backdrop-filter: blur(15px); box-shadow: 0 20px 50px rgba(0,0,0,0.8); }
 .copy-box { background: rgba(0,0,0,0.5); border: 1px dashed var(--border); padding: 15px; border-radius: 6px; display: flex; align-items: center; justify-content: center; margin: 20px 0; }
 .copy-box input { border: none; background: transparent; color: var(--accent); font-weight: bold; font-size: 28px; text-align: center; letter-spacing: 8px; width: 100%;}
@@ -162,7 +167,7 @@ body { margin: 0; height: 100vh; color: var(--text); font-family: 'Inter', sans-
       </div>
     </div>
     
-    <div style="text-align: center; margin-top: 20px;">
+    <div style="text-align: center; margin-top: 20px; z-index:1;">
       <a href="https://hobbygames.ru/download/rules/Noir_Rules.pdf" target="_blank" style="color: var(--accent); text-decoration: underline; font-size: 14px;">📖 Открыть полные правила (PDF)</a>
     </div>
   </div>
@@ -216,7 +221,7 @@ body { margin: 0; height: 100vh; color: var(--text); font-family: 'Inter', sans-
   </div>
 </div>
 
-<div class="modal" id="modalSettings" hidden>
+<div class="modal" id="modalSettings" hidden onclick="if(event.target === this) this.hidden = true">
   <div class="modal-content">
     <h3>Настройки</h3>
     <div class="setting-row">
@@ -248,7 +253,6 @@ body { margin: 0; height: 100vh; color: var(--text); font-family: 'Inter', sans-
       <button class="btn" style="padding:4px 8px; font-size:12px; background:var(--red); border:none; color:white;" onclick="if(confirm('Начать заново?')) sendAction({type:'startGame'})">Сбросить</button>
     </div>
     
-    <!-- Кнопка для экстренного выхода -->
     <button class="btn danger" style="margin-top:15px;" onclick="forceLeave()">Выйти в меню</button>
     <button class="btn primary" style="margin-top:5px;" onclick="document.getElementById('modalSettings').hidden = true">Закрыть</button>
   </div>
@@ -287,9 +291,14 @@ function updateVol() {
 }
 function playSfx(id) { try { $(id).currentTime = 0; $(id).play(); } catch(e) {} }
 
-// Функция для экстренного выхода в меню (перезагружает страницу)
+// 100% выход из любого состояния
 function forceLeave() {
   localStorage.removeItem('noar_room');
+  state = null;
+  $('modalSettings').hidden = true;
+  $('lobbyWaitScreen').hidden = true;
+  $('gameScreen').hidden = true;
+  $('mainMenu').hidden = false;
   window.location.href = window.location.pathname;
 }
 
@@ -394,11 +403,12 @@ function replayLog(entry) {
 }
 
 function render() {
+  // Если нет стейта, всегда главное меню, а все окна закрыты
   if(!state) {
-    // Если стейта нет, всегда показываем главное меню
     $('lobbyWaitScreen').hidden = true;
     $('gameScreen').hidden = true;
     $('mainMenu').hidden = false;
+    $('modalSettings').hidden = true;
     return;
   }
   
