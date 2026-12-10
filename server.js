@@ -26,7 +26,7 @@ const isAdjacent = (a, b, n) => {
   const r2 = Math.floor(b / n), c2 = b % n;
   return (Math.abs(r1 - r2) <= 1 && Math.abs(c1 - c2) <= 1) && (a !== b);
 };
-const makeCode = () => Array.from({length:4},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random()*32)]).join('');
+const makeCode = () => Math.floor(1000 + Math.random() * 9000).toString();
 
 function log(r, text, kind='info', actionData=null) {
   r.logSeq++;
@@ -71,7 +71,6 @@ function startGame(r) {
   r.players.forEach((p,i) => { p.charIndex = assigned[i]; p.trophies = []; });
   r.turn = Math.floor(Math.random()*n); 
   r.phase = 'playing';
-  r.lastActionTime = 0;
   log(r, `🎬 Игра началась. Поле ${size}×${size}.`);
 }
 
@@ -87,7 +86,7 @@ io.on('connection', socket => {
     const code = makeCode();
     const r = { 
       code, hostId: playerId, phase: 'lobby', players: [], board: [], dead: new Set(), 
-      turn: 0, log: [], logSeq: 0, trophiesToWin: 3, winner: null, boardSize: 5, lastActionTime: 0,
+      turn: 0, log: [], logSeq: 0, trophiesToWin: 3, winner: null, boardSize: 5,
       isPrivate: false, gameMode: 'spy'
     };
     r.players.push({ id: playerId, name, charIndex: null, trophies: [], connected: true, socketId: socket.id });
@@ -132,7 +131,6 @@ io.on('connection', socket => {
     const player = r.players.find(p => p.id === socket.playerId);
     if (!player) return;
 
-    // --- ДЕЙСТВИЯ ХОСТА ---
     if (msg.type === 'startGame') {
       if (player.id !== r.hostId) return socket.emit('errorMsg', 'Только хост может начать игру');
       startGame(r); return broadcast(r);
@@ -152,19 +150,20 @@ io.on('connection', socket => {
       if (msg.gameMode !== undefined) r.gameMode = msg.gameMode;
       return broadcast(r);
     }
-    // ----------------------
 
     if (msg.type === 'changeName') {
       player.name = String(msg.name).slice(0,16);
       return broadcast(r);
     }
 
-    // --- ЖЕСТКАЯ ПРОВЕРКА ХОДОВ ---
+    // --- СЕРВЕРНАЯ ПРОВЕРКА ХОДОВ (Строго!) ---
     if (r.phase !== 'playing') return socket.emit('errorMsg', 'Игра еще не началась');
     if (r.players[r.turn].id !== player.id) return socket.emit('errorMsg', 'Сейчас не ваш ход!');
-    if (Date.now() - r.lastActionTime < 1500) return socket.emit('errorMsg', 'Слишком быстро! Подождите.');
     
-    r.lastActionTime = Date.now();
+    // Защита от двойного клика (300мс)
+    if (player.lastClick && Date.now() - player.lastClick < 300) return;
+    player.lastClick = Date.now();
+
     const n = r.boardSize;
     const prevBoard = [...r.board];
 
