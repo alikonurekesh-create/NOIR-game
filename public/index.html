@@ -277,7 +277,7 @@ let myName = localStorage.getItem('noar_name') || '';
 let state = null, mode = null;
 let maxLogId = 0, gotFirstState = false;
 let boardDOM = {}, currentBoardSize = 0;
-let isActionLocked = false;
+let isAutoJoining = false;
 
 // Фоновая музыка (запуск после первого клика)
 let bgmStarted = false;
@@ -293,16 +293,22 @@ document.body.addEventListener('click', startBgm, { once: true });
 function playSfx(id) { try { $(id).currentTime = 0; $(id).play(); } catch(e) {} }
 
 socket.on('state', s => {
+  isAutoJoining = false; // Успешно зашли
   state = s;
   localStorage.setItem('noar_room', s.code);
   handleLog();
   render();
-  isActionLocked = false; // Сброс блокировки при успешном ходе
 });
 
 socket.on('errorMsg', msg => {
-  alert(msg);
-  isActionLocked = false; // Сброс блокировки при ошибке
+  if (isAutoJoining) {
+    // Если комната не найдена при автовходе, просто чистим память и кидаем в меню без ошибки
+    localStorage.removeItem('noar_room');
+    isAutoJoining = false;
+    window.location.href = window.location.pathname;
+  } else {
+    alert(msg);
+  }
 });
 
 function createRoom() {
@@ -327,17 +333,13 @@ function leaveRoom() {
   if (roomCode) {
     socket.emit('leaveRoom', { code: roomCode, playerId: myId });
     localStorage.removeItem('noar_room');
-    window.location.href = window.location.pathname; // Перезагрузка страницы
+    window.location.href = window.location.pathname;
   }
 }
 
 function sendAction(msg) {
-  if (isActionLocked) return;
-  isActionLocked = true; 
+  // Убрали блокировку кликов, чтобы кнопки не залипали. Сервер сам отклонит спам.
   socket.emit('action', msg);
-  
-  // Страховка от зависания: если сервер долго не отвечает, разблокируем через 2 сек
-  setTimeout(() => { isActionLocked = false; }, 2000);
 }
 
 function kickPlayer(id) {
@@ -555,7 +557,7 @@ function createArrow(glyph, axis, index, dir, isMyTurn) {
   const b = document.createElement('div');
   b.className = 'arrow'; b.textContent = glyph;
   b.onclick = () => { 
-    if (isMyTurn && !isActionLocked) { 
+    if (isMyTurn) { 
       playSfx('sfxShift');
       sendAction({type:'shift', axis, index, dir}); 
     } 
@@ -570,9 +572,11 @@ window.addEventListener('load', () => {
   const savedRoom = localStorage.getItem('noar_room');
   
   if (savedRoom && myName) {
+    isAutoJoining = true;
     $('inputCode').value = savedRoom;
     socket.emit('joinRoom', { code: savedRoom, name: myName, playerId: myId });
   } else if (roomCode && myName) {
+    isAutoJoining = true;
     $('inputCode').value = roomCode.toUpperCase();
     socket.emit('joinRoom', { code: roomCode.toUpperCase(), name: myName, playerId: myId });
   }
