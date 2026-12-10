@@ -68,7 +68,7 @@ function startGame(r) {
   r.dead = new Set(); r.log = []; r.logSeq = 0; r.winner = null;
   r.trophiesToWin = n <= 4 ? 3 : 4;
   const assigned = shuffle(r.board.slice()).slice(0,n);
-  r.players.forEach((p,i) => { p.charIndex = assigned[i]; p.trophies = []; p.lastClick = 0; });
+  r.players.forEach((p,i) => { p.charIndex = assigned[i]; p.trophies = []; });
   r.turn = Math.floor(Math.random()*n); 
   r.phase = 'playing';
   log(r, `🎬 Игра началась. Поле ${size}×${size}.`);
@@ -77,6 +77,7 @@ function startGame(r) {
 function endTurn(r) {
   const n = r.players.length;
   let next = (r.turn+1)%n, guard = 0;
+  // Пропускаем только тех, кто отключился (если такие есть)
   while(!r.players[next].connected && guard < n) { next=(next+1)%n; guard++; }
   r.turn = next;
 }
@@ -89,7 +90,7 @@ io.on('connection', socket => {
       turn: 0, log: [], logSeq: 0, trophiesToWin: 3, winner: null, boardSize: 5,
       isPrivate: false, gameMode: 'spy'
     };
-    r.players.push({ id: playerId, name, charIndex: null, trophies: [], connected: true, socketId: socket.id, lastClick: 0 });
+    r.players.push({ id: playerId, name, charIndex: null, trophies: [], connected: true, socketId: socket.id });
     rooms.set(code, r);
     socket.join(code); socket.roomCode = code; socket.playerId = playerId;
     broadcast(r);
@@ -105,7 +106,7 @@ io.on('connection', socket => {
     if (p) { 
       p.connected = true; p.socketId = socket.id; p.name = name; 
     } else {
-      r.players.push({ id: playerId, name, charIndex: null, trophies: [], connected: true, socketId: socket.id, lastClick: 0 });
+      r.players.push({ id: playerId, name, charIndex: null, trophies: [], connected: true, socketId: socket.id });
     }
     socket.join(code); socket.roomCode = code; socket.playerId = playerId;
     broadcast(r);
@@ -131,6 +132,7 @@ io.on('connection', socket => {
     const player = r.players.find(p => p.id === socket.playerId);
     if (!player) return;
 
+    // --- ДЕЙСТВИЯ ХОСТА ---
     if (msg.type === 'startGame') {
       if (player.id !== r.hostId) return socket.emit('errorMsg', 'Только хост может начать игру');
       startGame(r); return broadcast(r);
@@ -150,17 +152,18 @@ io.on('connection', socket => {
       if (msg.gameMode !== undefined) r.gameMode = msg.gameMode;
       return broadcast(r);
     }
+    // ----------------------
 
     if (msg.type === 'changeName') {
       player.name = String(msg.name).slice(0,16);
       return broadcast(r);
     }
 
+    // --- ПРОВЕРКА ХОДОВ ---
     if (r.phase !== 'playing') return socket.emit('errorMsg', 'Игра еще не началась');
     if (r.players[r.turn].id !== player.id) return socket.emit('errorMsg', 'Сейчас не ваш ход!');
     
-    if (player.lastClick && Date.now() - player.lastClick < 500) return socket.emit('errorMsg', 'Слишком быстро!');
-    player.lastClick = Date.now();
+    // Никаких блокировок по времени, ход передается моментально
 
     const n = r.boardSize;
     const prevBoard = [...r.board];
