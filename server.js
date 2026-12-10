@@ -2,23 +2,10 @@ const express = require('express');
 const http = require('http');
 const { Server } = require('socket.io');
 const path = require('path');
-const fs = require('fs');
 
 const app = express();
 const server = http.createServer(app);
 const io = new Server(server);
-
-// Отдаем PDF правильно
-app.get('/rules.pdf', (req, res) => {
-  const filePath = path.join(__dirname, 'public', 'rules.pdf');
-  if (fs.existsSync(filePath)) {
-    res.setHeader('Content-Type', 'application/pdf');
-    const stream = fs.createReadStream(filePath);
-    stream.pipe(res);
-  } else {
-    res.status(404).send('Файл правил не найден.');
-  }
-});
 
 app.use(express.static(path.join(__dirname, 'public')));
 
@@ -150,8 +137,9 @@ io.on('connection', socket => {
       return broadcast(r);
     }
 
+    // ЖЕСТКАЯ ЗАЩИТА ХОДОВ
     if (r.phase !== 'playing' || r.players[r.turn].id !== player.id) return;
-    if (Date.now() - r.lastActionTime < 1000) return;
+    if (Date.now() - r.lastActionTime < 1500) return; // Блокировка спама на сервере
     r.lastActionTime = Date.now();
 
     const n = r.boardSize;
