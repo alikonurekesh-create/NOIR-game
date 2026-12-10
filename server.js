@@ -7,11 +7,6 @@ const app = express();
 const server = http.createServer(app);
 const io = new Server(server);
 
-// Правильная отдача PDF (открывается в браузере, а не скачивается)
-app.get('/rules.pdf', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'rules.pdf'));
-});
-
 app.use(express.static(path.join(__dirname, 'public')));
 
 const rooms = new Map();
@@ -131,9 +126,10 @@ io.on('connection', socket => {
     const r = rooms.get(socket.roomCode);
     if (!r) return;
     const player = r.players.find(p => p.id === socket.playerId);
+    if (!player) return;
 
     if (msg.type === 'startGame') {
-      if (player.id !== r.hostId) return;
+      if (player.id !== r.hostId) return socket.emit('errorMsg', 'Только хост может начать игру');
       startGame(r); return broadcast(r);
     }
 
@@ -142,9 +138,16 @@ io.on('connection', socket => {
       return broadcast(r);
     }
 
-    // ЖЕСТКАЯ ЗАЩИТА ХОДОВ
-    if (r.phase !== 'playing' || r.players[r.turn].id !== player.id) return;
-    if (Date.now() - r.lastActionTime < 1500) return; // Блокировка спама на сервере
+    // --- ЖЕСТКАЯ ПРОВЕРКА ХОДОВ ---
+    if (r.phase !== 'playing') return socket.emit('errorMsg', 'Игра еще не началась');
+    
+    if (r.players[r.turn].id !== player.id) {
+      return socket.emit('errorMsg', 'Сейчас не ваш ход!');
+    }
+    
+    if (Date.now() - r.lastActionTime < 1500) {
+      return socket.emit('errorMsg', 'Слишком быстро! Подождите немного.');
+    }
     r.lastActionTime = Date.now();
 
     const n = r.boardSize;
@@ -168,9 +171,11 @@ io.on('connection', socket => {
     if (msg.type === 'catch') {
       const { cell } = msg;
       const myPos = r.board.indexOf(player.charIndex);
-      if (!isAdjacent(myPos, cell, n)) return socket.emit('errorMsg', 'Слишком далеко');
+      
+      if (!isAdjacent(myPos, cell, n)) return socket.emit('errorMsg', 'Ловить можно только рядом с собой');
+      
       const ch = r.board[cell];
-      if (r.dead.has(ch)) return socket.emit('errorMsg', 'Уже мертв');
+      if (r.dead.has(ch)) return socket.emit('errorMsg', 'Этот подозреваемый уже мертв');
       
       const victim = r.players.find(x => x.id !== player.id && x.charIndex === ch);
       let hl = [cell];
@@ -185,16 +190,20 @@ io.on('connection', socket => {
           r.phase = 'over'; r.winner = player.id; log(r, `🏆 ${player.name} побеждает!`, 'win');
           return broadcast(r);
         }
-      } else { log(r, `❌ ${player.name} промахнулся.`, 'catchFail', { prevBoard, currBoard: [...r.board], highlightCells: hl }); }
+      } else { 
+        log(r, `❌ ${player.name} промахнулся.`, 'catchFail', { prevBoard, currBoard: [...r.board], highlightCells: hl }); 
+      }
       endTurn(r); return broadcast(r);
     }
 
     if (msg.type === 'interrogate') {
       const { cell } = msg;
       const myPos = r.board.indexOf(player.charIndex);
-      if (cell !== myPos && !isAdjacent(myPos, cell, n)) return socket.emit('errorMsg', 'Слишком далеко');
+      
+      if (cell !== myPos && !isAdjacent(myPos, cell, n)) return socket.emit('errorMsg', 'Допрос можно проводить только рядом с собой');
+      
       const ch = r.board[cell];
-      if (r.dead.has(ch)) return socket.emit('errorMsg', 'Уже мертв');
+      if (r.dead.has(ch)) return socket.emit('errorMsg', 'Этот подозреваемый уже мертв');
       
       const hands = r.players.filter(pl => {
         if (pl.charIndex === ch) return true;
